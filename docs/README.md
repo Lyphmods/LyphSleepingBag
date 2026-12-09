@@ -6,6 +6,7 @@
 | [Lyphmods/handbook](https://github.com/Lyphmods/handbook) | Règles communes à tous les mods Lyph | Au début de chaque session |
 | [TODO.md](TODO.md) | Vue courte de ce qui reste, par qui | Au début de chaque session |
 | [SPEC.md](SPEC.md) | Comportement du mod, cas limites, API publique | Avant de coder une fonctionnalité |
+| [API.md](API.md) | API publique : ce qu'elle offre, comment un autre mod l'utilise | Avant de toucher au package `api` ou d'intégrer le mod ailleurs |
 | [ROADMAP.md](ROADMAP.md) | Étapes, ce qui est fait, ce qui reste, dette technique | Pour savoir quoi faire ensuite |
 | [DECISIONS.md](DECISIONS.md) | Décisions prises, avec leur raison | Avant de remettre un choix en cause |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Modules, packages et responsabilités | Avant de toucher à plusieurs modules |

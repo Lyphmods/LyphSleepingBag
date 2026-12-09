@@ -47,3 +47,6 @@ Monde de test en survie, la nuit (`/time set night`). À faire sur les deux load
 **Limites connues**
 - Visuels provisoires : un matelas plat en laine de la couleur, avec un oreiller blanc.
 - La statistique comptée est celle que le jeu donne par défaut à ce type de lit (à voir dans les statistiques : laquelle).
+
+## Étape 3 — API publique (2026-12-09)
+Rien de visible seul : elle se teste avec LyphBackpack à son étape 5 (touche « dormir » depuis le sac à dos, rouleau caché pendant le sommeil, réenroulement si le sac à dos est retiré). Les règles appliquées sont celles de l'étape 2.

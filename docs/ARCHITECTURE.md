@@ -30,10 +30,13 @@ neoforge/      point d'entrée et code propre à NeoForge
 ## Ressources (`common/src/main/resources`)
 Par couleur : définition d'objet `items/<couleur>_sleeping_bag.json` (un seul modèle, teinte constante = couleur de colorant du jeu), recette `<couleur>_sleeping_bag.json`, teinture `dye_<couleur>_sleeping_bag.json` (forme des recettes `dye_<couleur>_bed` vanilla). Communs : modèle `item/sleeping_bag` (calque 0 teinté, calque 1 sangles), tag `sleeping_bags`, traductions anglais et français. Textures provisoires (STYLE.md).
 
-## Prévu (étape 3)
-| Élément | Package | Responsabilité |
-|---|---|---|
-| `SleepingBags` | `api` | Façade publique (SPEC.md §11), délègue à `SleepService` |
+## API publique
+| Classe | Responsabilité |
+|---|---|
+| `api.SleepingBags` | Façade publique stable (SPEC.md §11, API.md), délègue à `SleepService` |
+| `api.SleepResult` | Résultat de `trySleep` |
+
+Le jar `api` (`:common:apiJar`, dans `common/build/libs`) ne contient que ce package.
 
 ## CI
 `.github/smoke-server.sh` : démarre un serveur dédié par loader (DECISIONS.md).

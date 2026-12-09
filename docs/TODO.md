@@ -6,7 +6,7 @@ _Dernière mise à jour : 2026-12-09._
 
 ## Priorités
 1. Vérification en jeu des étapes 1 et 2 par Lyphmeno.
-2. **Étape 3** : l'API publique (ROADMAP.md).
+2. **Étape 4** : visuels définitifs (Lyphmeno et sa compagne), puis branchement dans LyphBackpack (son étape 5, voir API.md).
 
 ## À vérifier en jeu (Lyphmeno)
 - Le mod se charge sur Fabric et sur NeoForge (IN_GAME_TESTING.md, « Mise en place »).

@@ -45,6 +45,10 @@ Pourquoi : aucune règle à maintenir, aucun événement de loader, et un modpac
 ## 2026-12-09 — Démarrage d'un serveur dans la CI
 La CI démarre un serveur dédié sur chaque loader (`.github/smoke-server.sh`) et échoue si le serveur n'atteint pas « Done » ou si son journal signale une erreur qui nous concerne. Pourquoi : la compilation ne voit pas les erreurs d'enregistrement, d'états de blocs, ni de recettes et tags JSON ; une session cloud ne peut pas lancer le jeu. Proposé au template du handbook.
 
+## 2026-12-09 — Forme de l'API publique (version 1)
+Une seule classe de méthodes statiques, `SleepingBags`, et une énumération `SleepResult` (API.md). Le refus est déjà expliqué au joueur par `trySleep` : l'appelant n'a pas de message à gérer, d'où une énumération plutôt qu'un objet riche. `MOD_ID` et `API_VERSION` sont des constantes pour que l'appelant puisse vérifier la présence et la version. Le build produit un jar `api` (classes et sources du package `api` seulement) contre lequel un autre mod compile en `compileOnly`.
+Écarté : une interface obtenue par un registre de services (plus lourd, sans gain tant qu'il n'y a qu'une implémentation) ; un `SleepResult` avec le message (l'appelant n'en a pas besoin).
+
 ## Ouvert
-- Distribution de l'API pour la compilation de LyphBackpack (à décider avant son étape 5) : jar de l'API attaché aux versions GitHub et copié dans `libs/` de LyphBackpack, ou Maven de Modrinth une fois publié.
+- Comment le jar `api` arrive dans LyphBackpack (à décider à son étape 5) : copie dans `libs/`, version GitHub, ou Maven de Modrinth une fois publié.
 - Licence du mod (provisoirement « All Rights Reserved », comme LyphBackpack).

@@ -94,7 +94,7 @@ Package `io.github.lyphmods.sleepingbag.api`, **stable** : n'importe quel mod l'
 
 Ce que LyphBackpack attend (son SPEC.md §5 : case dédiée, rendu sur le sac, touche pour dormir qui délègue, réenroulement sur le sac) et que l'API offre :
 
-| Besoin | API (proposée, noms définitifs à l'étape 3) |
+| Besoin | API (version 1) |
 |---|---|
 | Savoir si un objet est un sac de couchage (filtre de la case dédiée) | `SleepingBags.isSleepingBag(ItemStack)` |
 | Connaître sa couleur (rendu sur le sac) | `SleepingBags.color(ItemStack) → Optional<DyeColor>` |
@@ -102,11 +102,12 @@ Ce que LyphBackpack attend (son SPEC.md §5 : case dédiée, rendu sur le sac, t
 | Savoir si un joueur dort dans un sac de couchage (cacher le rouleau sur le sac pendant le sommeil), côté serveur **et client** | `SleepingBags.isInSleepingBag(Player)` |
 | Réenrouler, réveiller le joueur (si le sac à dos est retiré, par exemple) | `SleepingBags.rollUp(ServerPlayer)` |
 
-- `trySleep` applique **toutes** les règles des §3 à §6 : place devant le joueur, dans la direction de son regard, à ses pieds. L'objet reste où l'appelant le garde (la case du sac à dos) ; le sac de couchage « revient sur le sac » au réveil sans que LyphBackpack ait rien à faire.
-- `SleepResult` : succès, ou la raison du refus (dans l'ordre du §6, puis celles du lit), avec le message à afficher ; `trySleep` affiche lui-même le message, l'appelant n'a qu'à ignorer le résultat s'il n'en a pas besoin.
+- `trySleep` applique **toutes** les règles des §3 à §6 : le pied sur la case des pieds du joueur, la tête dans la direction de son regard. L'objet reste où l'appelant le garde (la case du sac à dos) ; le sac de couchage « revient sur le sac » au réveil sans que LyphBackpack ait rien à faire.
+- `SleepResult` : `ASLEEP`, `ALREADY_SLEEPING`, `NOT_A_SLEEPING_BAG` ou `REFUSED`. En cas de refus, `trySleep` a déjà affiché la raison au joueur.
+- `rollUp` ne touche pas un joueur qui dort dans un vrai lit.
 - `isInSleepingBag` côté client lit la position de sommeil du joueur (synchronisée par le jeu) et le bloc qui s'y trouve : pas de réseau en plus.
-- Seuls des types de Minecraft stables et de l'API sont exposés (`ItemStack`, `ServerPlayer`, `Player`, `DyeColor`, `Component`). Une signature publique ne change pas sans version majeure (CLAUDE.md).
-- Distribution de l'API pour la compilation de LyphBackpack : à décider avant son étape 5 (DECISIONS.md, « Ouvert »).
+- Seuls des types de Minecraft courants et de l'API sont exposés (`ItemStack`, `ServerPlayer`, `Player`, `DyeColor`). Une signature publique ne change pas sans version majeure (CLAUDE.md).
+- Intégration (jar d'API, appel sans dépendance à l'exécution) : [API.md](API.md).
 
 ## 12. Hors périmètre (pour l'instant)
 Point de réapparition optionnel (règle de jeu), soins ou effets pendant le sommeil, sac de couchage pour deux, dormir le jour (sieste) : rien de tout cela sans décision explicite.

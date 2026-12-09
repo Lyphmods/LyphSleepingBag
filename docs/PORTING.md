@@ -6,7 +6,7 @@
 3. Vérifier chaque mixin (COMPATIBILITY.md) dans les nouvelles sources (aucun pour l'instant).
 4. **Relire `ServerPlayer#startSleepInBed` et `AbstractBedBlock`** dans les nouvelles sources : ils portent les règles du lit (DECISIONS.md). Vérifier que la règle du lit de paille (`EnvironmentAttributes.STRAW_BED_RULE`) existe toujours et ne définit toujours pas le point de réapparition dans les données des dimensions (dépôt misode/mcmeta, `data/minecraft/dimension_type/`).
 5. Repasser IN_GAME_TESTING.md sur les deux loaders.
-6. Noter dans `DECISIONS.md` ce qui a changé. Si l'API publique (`api/`) a dû changer, c'est un changement cassant pour LyphBackpack.
+6. Noter dans `DECISIONS.md` ce qui a changé. Si l'API publique (`api/`) a dû changer, c'est un changement cassant pour LyphBackpack (API.md, « Stabilité »).
 
 ## En attente
 - **26.4** : sorti le 2026-12-08 ; à faire dès que NeoForge publie une version 26.4 (Fabric API la suit déjà).
@@ -29,6 +29,7 @@
 | `BlockStateProperties.HORIZONTAL_FACING`, `BED_PART`, `OCCUPIED` ; `EnumProperty.create` | common | `SleepingBagBlock` | États du bloc |
 | `BlockEntity#saveAdditional(ValueOutput)`, `loadAdditional(ValueInput)`, `UUIDUtil.CODEC`, `new BlockEntityType<>(factory, Set<Block>)` | common | `SleepingBagBlockEntity`, `SleepingBagBlocks` | Propriétaire du sac |
 | `BlockBehaviour.Properties` : `noLootTable`, `pushReaction(PushReaction.POPPED)` (ancien `DESTROY`), `mapColor(Function)` | common | `SleepingBagBlocks` | Rien ne tombe, détruit par les pistons |
+| `ServerPlayer#stopSleepInBed(boolean, boolean)`, `LivingEntity#getSleepingPos()`, `Entity#blockPosition()`, `Entity#getDirection()` | common | `SleepingBags` | API : réveiller, savoir où dort le joueur, où dérouler |
 | `Item#useOn(UseOnContext)` | common | `SleepingBagItem` | Dérouler depuis la main |
 | Tag `minecraft:washed_away_by_fluids` | ressources | — | Emporté par l'eau, comme le lit de paille |
 
