@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "sleeping_bag_dye",
+  "ingredients": [
+    "minecraft:green_dye",
+    [
+      "lyph_sleepingbag:white_sleeping_bag",
+      "lyph_sleepingbag:orange_sleeping_bag",
+      "lyph_sleepingbag:magenta_sleeping_bag",
+      "lyph_sleepingbag:light_blue_sleeping_bag",
+      "lyph_sleepingbag:yellow_sleeping_bag",
+      "lyph_sleepingbag:lime_sleeping_bag",
+      "lyph_sleepingbag:pink_sleeping_bag",
+      "lyph_sleepingbag:gray_sleeping_bag",
+      "lyph_sleepingbag:light_gray_sleeping_bag",
+      "lyph_sleepingbag:cyan_sleeping_bag",
+      "lyph_sleepingbag:purple_sleeping_bag",
+      "lyph_sleepingbag:blue_sleeping_bag",
+      "lyph_sleepingbag:brown_sleeping_bag",
+      "lyph_sleepingbag:red_sleeping_bag",
+      "lyph_sleepingbag:black_sleeping_bag"
+    ]
+  ],
+  "result": {
+    "id": "lyph_sleepingbag:green_sleeping_bag"
+  }
+}

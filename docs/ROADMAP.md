@@ -15,4 +15,4 @@ Chaque étape se termine par une CI verte sur les deux loaders et une vérificat
 4. **Visuels définitifs** (design de Lyphmeno et de sa compagne).
 
 ## Dette technique
-_(Rien pour l'instant.)_
+- Pas de progrès de déblocage des recettes (`advancement/recipes/...`) : le livre de recettes ne les montre qu'une fois faites. À ajouter avec l'étape 2 ou par génération de données.

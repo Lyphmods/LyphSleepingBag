@@ -1,5 +1,6 @@
 package io.github.lyphmods.sleepingbag;
 
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -12,6 +13,11 @@ public final class LyphSleepingBag {
 	public static final Logger LOG = LoggerFactory.getLogger(MOD_ID);
 
 	private LyphSleepingBag() {
+	}
+
+	/** An identifier in this mod's namespace. */
+	public static Identifier id(String path) {
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 
 	public static void init() {

@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "lyph_sleepingbag:item/sleeping_bag",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -12103854
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lyph_sleepingbag:item/sleeping_bag",
+    "layer1": "lyph_sleepingbag:item/sleeping_bag_straps"
+  }
+}

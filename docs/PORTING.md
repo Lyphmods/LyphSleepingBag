@@ -16,5 +16,11 @@
 |---|---|---|---|
 | `net.fabricmc.api.ModInitializer` | fabric | `LyphSleepingBagFabric` | Point d'entrée Fabric |
 | `net.neoforged.fml.common.Mod` | neoforge | `LyphSleepingBagNeoForge` | Point d'entrée NeoForge |
+| `Item`, `Item.Properties#setId`, `DyeColor`, `ResourceKey`, `Identifier` | common | `SleepingBagItems` | Objets, identifiants |
+| Onglets vanilla `minecraft:colored_blocks`, `minecraft:functional_blocks` ; l'objet `minecraft:pink_bed` (cherché par identifiant : `Items.PINK_BED` n'existe pas en 26.3) | common | `SleepingBagItems`, les deux loaders | Place des sacs après les lits |
+| `Registry.register`, `BuiltInRegistries.ITEM` | fabric | `LyphSleepingBagFabric` | Enregistrement |
+| `CreativeModeTabEvents.modifyOutputEvent` (Fabric API) | fabric | `LyphSleepingBagFabric` | Onglets créatifs |
+| `RegisterEvent`, `BuildCreativeModeTabContentsEvent` | neoforge | `LyphSleepingBagNeoForge` | Enregistrement, onglets créatifs |
+| Formats JSON : définition d'objet (teinte `minecraft:constant`), `crafting_shaped`, `crafting_shapeless` | ressources | — | Vérifiés sur les données vanilla 26.3 (dépôt misode/mcmeta, tags `26.3-data` et `26.3-assets`) |
 
 Prévus à l'étape 2 (DECISIONS.md, « Le sommeil passe par le code vanilla du lit ») : `AbstractBedBlock` (et `getSleepHeight`, `findStandUpPosition`), `ServerPlayer#startSleepInBed(AbstractBedBlock, BlockState, BedRule, BlockPos)`, `BedRule`, `Player.BedSleepingProblem`, `LivingEntity#checkBedExists` (vérifie `instanceof AbstractBedBlock`).

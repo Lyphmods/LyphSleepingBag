@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "sleeping_bag",
+  "key": {
+    "#": "minecraft:green_wool"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "lyph_sleepingbag:green_sleeping_bag"
+  }
+}
