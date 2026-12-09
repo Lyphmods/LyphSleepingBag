@@ -14,10 +14,11 @@ _Dernière mise à jour : 2026-12-09._
 - Le bloc déroulé n'a **pas d'objet** : on ne peut ni l'obtenir, ni le poser à la main, ni le prendre avec la pioche du créatif (clic molette → rien).
 - Le bloc déroulé **ne contient pas l'objet** : l'objet reste là où il était (main, inventaire, case du sac à dos) pendant tout le sommeil. Le bloc ne fait donc **jamais rien tomber**, quelle que soit la façon dont il disparaît. C'est ce qui rend impossibles la duplication et la perte (DECISIONS.md).
 - Bas et plat (hauteur proposée : 2/16 de bloc), le joueur y est couché plus bas que dans un lit.
+- Sa propre statistique, « Nuits passées dans un sac de couchage » **(proposé)**, comme le lit de paille de 26.3 a la sienne.
 - Visuels provisoires : couleur unie de la laine correspondante, en attendant le design (STYLE.md du handbook).
 - Onglet créatif : « Blocs colorés » à côté des lits **(proposé)**, et « Fonctionnel ».
 
-## 2. Utilisation seul, sans sac à dos (proposé)
+## 2. Utilisation seul, sans sac à dos
 Sac de couchage en main, **clic droit sur le dessus d'un bloc** :
 1. le sac se déroule : le pied sur la case au-dessus du bloc visé, la tête dans la direction du regard du joueur ;
 2. le joueur se couche aussitôt ;
@@ -25,7 +26,7 @@ Sac de couchage en main, **clic droit sur le dessus d'un bloc** :
 
 Si une condition n'est pas remplie (§3, §6), rien ne se déroule et le joueur voit le message du lit vanilla (ou le nôtre, §6). Accroupi + clic droit sur un bloc avec interaction (coffre, porte…) : l'interaction du bloc passe d'abord, comme pour tout objet.
 
-Écarté (sauf avis contraire) : poser le sac comme un lit permanent puis cliquer dessus. Il faudrait alors gérer un bloc posé dans le monde (casse, explosion, vol par un autre joueur), ce que la règle « jamais de bloc oublié au sol » cherche justement à éviter.
+Écarté (Lyphmeno, 2026-12-09) : poser le sac comme un lit permanent puis cliquer dessus. Il faudrait alors gérer un bloc posé dans le monde (casse, explosion, vol par un autre joueur), ce que la règle « jamais de bloc oublié au sol » cherche justement à éviter.
 
 ## 3. Règles du sommeil : celles du lit
 Le sommeil passe par le **code vanilla du lit** (`ServerPlayer#startSleepInBed`), donc ces règles sont exactement celles du lit, y compris leurs messages et leurs évolutions futures :
@@ -77,8 +78,8 @@ Un tick de délai pour que le jeu calcule la position de lever avec le bloc enco
 
 ## 9. Le sac déroulé face au monde
 Le bloc ne vit que pendant le sommeil, mais un autre joueur ou le monde peut le toucher :
-- **Cassé par un autre joueur** (proposé) : cassable instantanément ; le dormeur se réveille ; rien ne tombe (l'objet est resté chez son propriétaire). Variante possible : incassable pour les autres joueurs (question 3).
-- **Explosion** : comme une casse, le dormeur se réveille, rien ne tombe.
+- **Incassable par les autres joueurs** (Lyphmeno, 2026-12-09) en survie et en aventure, pour protéger le sommeil contre les farces. Un joueur en créatif peut le casser (nettoyage par un administrateur) : le dormeur se réveille, rien ne tombe.
+- **Explosion** : le bloc est détruit, le dormeur se réveille, rien ne tombe.
 - **Piston** : le bloc est détruit (comme un lit), même effet.
 - **Feu, lave qui coule dessus** : pas inflammable ; la lave qui coule le détruit, même effet.
 - **Entonnoirs, comparateurs, redstone** : aucun effet.
@@ -86,9 +87,9 @@ Le bloc ne vit que pendant le sommeil, mais un autre joueur ou le monde peut le 
 
 ## 10. Couleurs et recettes
 - 16 couleurs, celles de la laine et des lits.
-- **Recette de fabrication** : à décider (question 2).
-- **Teinture** : sac de couchage + colorant → même sac dans la couleur du colorant (sans forme), comme les lits.
-- Le nom donné à l'enclume est gardé par la teinture.
+- **Recette** (Lyphmeno, 2026-12-09) : **3 laines de la même couleur en ligne** → 1 sac de couchage de cette couleur. Pas de conflit vanilla (le tapis demande 2 laines, le lit 3 laines au-dessus de 3 planches).
+- **Teinture** : sac de couchage d'une autre couleur + colorant → sac de cette couleur (sans forme), exactement comme les lits (le nom donné à l'enclume est perdu, comme pour un lit).
+- Tag d'objet `lyph_sleepingbag:sleeping_bags` : les 16 sacs (filtre de la case de LyphBackpack, modpacks).
 
 ## 11. API publique (pour LyphBackpack)
 Package `io.github.lyphmods.sleepingbag.api`, **stable** : n'importe quel mod l'utilise sans dépendre de LyphSleepingBag à l'exécution, en vérifiant d'abord que le mod est chargé (`FabricLoader.isModLoaded` / `ModList.isLoaded("lyph_sleepingbag")`) puis en n'appelant l'API que depuis une classe chargée à ce moment-là (`compat/`).
@@ -113,7 +114,5 @@ Ce que LyphBackpack attend (son SPEC.md §5 : case dédiée, rendu sur le sac, t
 Point de réapparition optionnel (règle de jeu), soins ou effets pendant le sommeil, sac de couchage pour deux, dormir le jour (sieste) : rien de tout cela sans décision explicite.
 
 ## Questions ouvertes (Lyphmeno)
-1. **Utilisation seul** (§2) : déroulé depuis la main et l'objet ne bouge pas (proposé), ou posé comme un lit ?
-2. **Recette** (§10).
-3. **Sac déroulé cassé par un autre joueur** (§9) : cassable (proposé) ou incassable pour les autres ?
-4. Licence du mod.
+Répondues le 2026-12-09 (DECISIONS.md) : utilisation seul, recette, casse par les autres. Reste :
+1. Licence du mod.

@@ -27,14 +27,16 @@ Depuis 26.x, le jeu a une classe `AbstractBedBlock` et `ServerPlayer#startSleepI
 Pourquoi : toutes les règles du lit (heure, orage, monstres, plafond, pourcentage, phantoms, statistiques, progrès) restent exactement celles du jeu, sur les deux loaders, **sans mixin ni événement de loader**, et suivent les versions futures. Les événements des loaders (`EntitySleepEvents` de Fabric, `CanPlayerSleepEvent` de NeoForge) restent appliqués comme pour un lit, donc les autres mods qui modifient le sommeil fonctionnent aussi avec le sac de couchage.
 Écarté : réécrire les vérifications du lit (divergence à chaque version) ; dormir sans bloc (le jeu vérifie à chaque tick qu'un lit existe à la position de sommeil) ; interdire le point de réapparition par les événements des loaders (deux implémentations au lieu d'une règle).
 
-## 2026-12-09 — L'objet ne quitte jamais l'inventaire (proposé, à confirmer avec la question 1 de SPEC.md)
+## 2026-12-09 — L'objet ne quitte jamais l'inventaire
 Le bloc déroulé est temporaire et ne contient pas l'objet : il ne garde que la couleur (état du bloc) et l'UUID du propriétaire. L'objet reste dans la main, l'inventaire ou la case du sac à dos pendant le sommeil.
 Pourquoi : aucune duplication ni perte possible, quoi qu'il arrive au bloc (casse, explosion, crash) ; rien à « rendre » au réveil ; LyphBackpack n'a rien à gérer pour que le sac de couchage revienne sur le sac.
 Écarté : stocker l'objet dans le bloc et le rendre au réveil (cas de perte à la déconnexion, au crash, à la mort, inventaire plein).
 
+## 2026-12-09 — Réponses de Lyphmeno aux questions de la spécification
+- **Utilisation seul** : déroulé depuis la main (clic droit sur le sol) ; l'objet ne quitte jamais l'inventaire (entrée précédente). Écarté : le poser comme un lit permanent.
+- **Recette** : 3 laines de la même couleur en ligne. Teinture comme les lits.
+- **Casse** : le sac déroulé est incassable par les autres joueurs (sauf en créatif) ; explosions et pistons le détruisent toujours, ce qui réveille le dormeur sans rien faire tomber.
+
 ## Ouvert
-- Utilisation seul : déroulé depuis la main (proposé) ou posé comme un lit (SPEC.md, question 1).
-- Recette (SPEC.md, question 2).
-- Sac déroulé cassable par les autres joueurs ou non (SPEC.md, question 3).
 - Distribution de l'API pour la compilation de LyphBackpack (à décider avant son étape 5) : jar de l'API attaché aux versions GitHub et copié dans `libs/` de LyphBackpack, ou Maven de Modrinth une fois publié.
 - Licence du mod (provisoirement « All Rights Reserved », comme LyphBackpack).

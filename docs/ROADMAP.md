@@ -4,8 +4,8 @@ Chaque étape se termine par une CI verte sur les deux loaders et une vérificat
 
 ## Étape en cours : 0. Mise en place
 - [x] Docs de départ et spécification
-- [ ] Dépôt multiloader (`common/`, `fabric/`, `neoforge/`), Minecraft 26.3, CI verte sur les deux loaders
-- [ ] Réponses aux questions ouvertes de la spécification
+- [x] Dépôt multiloader (`common/`, `fabric/`, `neoforge/`), Minecraft 26.3, CI verte sur les deux loaders
+- [x] Réponses aux questions ouvertes de la spécification
 - [ ] Vérification en jeu : le mod se charge sur les deux loaders
 
 ## Étapes suivantes
