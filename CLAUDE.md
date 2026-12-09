@@ -31,7 +31,8 @@ Dans une session cloud, rattacher aussi `Lyphmods/handbook` en lecture et le lir
 - Référence d'API : les sources de Fabric API (`git clone --depth 1 -b 26.3 https://github.com/FabricMC/fabric`) et de NeoForge (`git clone --depth 1 -b 26.3.x https://github.com/neoforged/NeoForge`) ; les patchs NeoForge (`patches/net/minecraft/...`) et les mixins de Fabric API montrent la forme des méthodes vanilla.
 
 ## Ce qui est propre à ce mod
-- **Le sommeil passe par le code vanilla** (`ServerPlayer#startSleepInBed` avec une `BedRule` qui interdit le point de réapparition) : ne pas réécrire les règles du lit à la main (DECISIONS.md).
+- **Le sommeil passe par le code vanilla** : le bloc déroulé est un `AbstractBedBlock` qui suit la règle du lit de paille de 26.3 (`STRAW_BED_RULE`, jamais de point de réapparition), et `ServerPlayer#startSleepInBed` fait le reste. Ne pas réécrire les règles du lit à la main (DECISIONS.md).
+- **La CI démarre un vrai serveur** sur chaque loader (`.github/smoke-server.sh`) : un enregistrement, un état de bloc ou un JSON cassé la fait échouer.
 - **L'objet ne quitte jamais l'inventaire** pendant le sommeil : le bloc déroulé ne contient rien et ne fait jamais rien tomber. C'est ce qui rend la duplication et la perte impossibles ; ne pas changer sans accord.
 - **Le package `api` est un contrat avec LyphBackpack** : changer une signature publique est un changement cassant (`!` et `BREAKING CHANGE`, version majeure), à noter dans DECISIONS.md. Rien d'autre que `api` n'est utilisé par un autre mod.
 

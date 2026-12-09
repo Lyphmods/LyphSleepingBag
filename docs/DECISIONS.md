@@ -37,6 +37,14 @@ Pourquoi : aucune duplication ni perte possible, quoi qu'il arrive au bloc (cass
 - **Recette** : 3 laines de la même couleur en ligne. Teinture comme les lits.
 - **Casse** : le sac déroulé est incassable par les autres joueurs (sauf en créatif) ; explosions et pistons le détruisent toujours, ce qui réveille le dormeur sans rien faire tomber.
 
+## 2026-12-09 — La règle du lit de paille de 26.3
+Minecraft 26.3 ajoute un lit de paille, qui a sa propre règle d'environnement par dimension, `minecraft:gameplay/straw_bed_rule` : dans l'Overworld, sommeil quand il fait sombre, **point de réapparition jamais**, détruit quand on le quitte ; dans le Nether et l'End, pas de sommeil, sans explosion (vérifié dans les données 26.3, dépôt misode/mcmeta). C'est exactement le sac de couchage : `SleepingBagBlock` déclare cette règle (`getBedEnvironmentAttribute`) au lieu de construire la sienne.
+Pourquoi : aucune règle à maintenir, aucun événement de loader, et un modpack qui règle le lit de paille règle le sac de couchage du même coup. Le réenroulement passe par `destroyOnLeave` du jeu ; l'entité de bloc le rattrape si une règle d'un modpack ne détruit pas au départ.
+Écarté : créer notre propre attribut d'environnement (il faudrait des valeurs pour chaque dimension, y compris celles des autres mods).
+
+## 2026-12-09 — Démarrage d'un serveur dans la CI
+La CI démarre un serveur dédié sur chaque loader (`.github/smoke-server.sh`) et échoue si le serveur n'atteint pas « Done » ou si son journal signale une erreur qui nous concerne. Pourquoi : la compilation ne voit pas les erreurs d'enregistrement, d'états de blocs, ni de recettes et tags JSON ; une session cloud ne peut pas lancer le jeu. Proposé au template du handbook.
+
 ## Ouvert
 - Distribution de l'API pour la compilation de LyphBackpack (à décider avant son étape 5) : jar de l'API attaché aux versions GitHub et copié dans `libs/` de LyphBackpack, ou Maven de Modrinth une fois publié.
 - Licence du mod (provisoirement « All Rights Reserved », comme LyphBackpack).

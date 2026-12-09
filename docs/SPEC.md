@@ -14,7 +14,7 @@ _Dernière mise à jour : 2026-12-09._
 - Le bloc déroulé n'a **pas d'objet** : on ne peut ni l'obtenir, ni le poser à la main, ni le prendre avec la pioche du créatif (clic molette → rien).
 - Le bloc déroulé **ne contient pas l'objet** : l'objet reste là où il était (main, inventaire, case du sac à dos) pendant tout le sommeil. Le bloc ne fait donc **jamais rien tomber**, quelle que soit la façon dont il disparaît. C'est ce qui rend impossibles la duplication et la perte (DECISIONS.md).
 - Bas et plat (hauteur proposée : 2/16 de bloc), le joueur y est couché plus bas que dans un lit.
-- Sa propre statistique, « Nuits passées dans un sac de couchage » **(proposé)**, comme le lit de paille de 26.3 a la sienne.
+- Statistique : celle que le jeu donne par défaut à un `AbstractBedBlock` (pour l'instant). Une statistique propre, « Nuits passées dans un sac de couchage », comme le lit de paille de 26.3 a la sienne, reste possible plus tard.
 - Visuels provisoires : couleur unie de la laine correspondante, en attendant le design (STYLE.md du handbook).
 - Onglet créatif : « Blocs colorés » à côté des lits **(proposé)**, et « Fonctionnel ».
 
@@ -37,15 +37,15 @@ Le sommeil passe par le **code vanilla du lit** (`ServerPlayer#startSleepInBed`)
 - remet à zéro le **compteur des phantoms** (statistique « temps depuis le dernier repos ») ;
 - statistiques et progrès du sommeil vanilla : comptés comme pour un lit.
 
-Seule différence avec un lit : la règle de lit que nous passons au jeu interdit toujours de définir le point de réapparition (§4).
+Seule différence avec un lit : le sac de couchage suit la **règle du lit de paille** de 26.3 (`minecraft:gameplay/straw_bed_rule`), pas celle du lit. Dans le jeu de base, elle est identique pour le sommeil (« quand il fait sombre ») mais **ne définit jamais le point de réapparition** (§4). Un modpack peut la régler par dimension (DECISIONS.md).
 
 ## 4. Point de réapparition : jamais
-Dormir dans un sac de couchage ne crée aucun point, n'affiche aucun message (« Point de réapparition défini »), et **ne touche pas** au point existant (lit, ancre de réapparition, ou aucun). C'est la règle du lit vanilla avec « peut définir le point » forcé à non.
+Dormir dans un sac de couchage ne crée aucun point, n'affiche aucun message (« Point de réapparition défini »), et **ne touche pas** au point existant (lit, ancre de réapparition, ou aucun). C'est ce que dit la règle du lit de paille vanilla (`can_set_spawn: never`) dans les trois dimensions du jeu.
 
 ## 5. Dimensions
-- On ne peut dormir que là où **la règle de lit de la dimension** permet de dormir (attribut d'environnement du jeu).
+- On ne peut dormir que là où **la règle du lit de paille de la dimension** permet de dormir (attribut d'environnement du jeu).
 - **Nether, End, et toute dimension où les lits explosent** : refus simple, **sans explosion**. Message : « Vous ne pouvez pas dormir ici » (le nôtre, traduit), en barre d'action.
-- Dimension d'un autre mod : sa propre règle de lit s'applique, sans explosion.
+- Dimension d'un autre mod : sa règle du lit de paille s'applique, sans explosion.
 
 ## 6. Où on peut le dérouler
 Refus, avec un message en barre d'action, si :
@@ -57,7 +57,7 @@ Refus, avec un message en barre d'action, si :
 - **Déjà couché** (dans un lit ou un autre sac de couchage) : rien ne se passe.
 
 ## 7. Réveil et réenroulement
-Le bloc disparaît **au tick qui suit** le réveil de son propriétaire, quelle qu'en soit la cause :
+Le bloc disparaît **dès** le réveil de son propriétaire (comme le lit de paille, qui se détruit quand on le quitte), et au plus tard au tick suivant, quelle qu'en soit la cause :
 - **le matin** (nuit passée) ;
 - bouton **« Quitter le lit »** ;
 - **dégâts** (le jeu réveille un dormeur blessé) ;
@@ -65,8 +65,6 @@ Le bloc disparaît **au tick qui suit** le réveil de son propriétaire, quelle 
 - **déconnexion** ;
 - **téléportation** ou changement de dimension (commande, autre mod) ;
 - tout autre mod qui réveille le joueur.
-
-Un tick de délai pour que le jeu calcule la position de lever avec le bloc encore en place (comme un lit).
 
 **Bloc orphelin** (crash du serveur, chunk déchargé pendant le sommeil, mod qui déplace le bloc) : chaque bloc déroulé vérifie à chaque tick que son propriétaire est en ligne, dort, et dort **à cet endroit** ; sinon il disparaît. Au redémarrage après un crash, il disparaît dès que son chunk est chargé.
 
@@ -81,7 +79,7 @@ Le bloc ne vit que pendant le sommeil, mais un autre joueur ou le monde peut le 
 - **Incassable par les autres joueurs** (Lyphmeno, 2026-12-09) en survie et en aventure, pour protéger le sommeil contre les farces. Un joueur en créatif peut le casser (nettoyage par un administrateur) : le dormeur se réveille, rien ne tombe.
 - **Explosion** : le bloc est détruit, le dormeur se réveille, rien ne tombe.
 - **Piston** : le bloc est détruit (comme un lit), même effet.
-- **Feu, lave qui coule dessus** : pas inflammable ; la lave qui coule le détruit, même effet.
+- **Eau ou lave qui coule dessus** : emporté (tag `minecraft:washed_away_by_fluids`, comme le lit de paille), même effet. Pas inflammable.
 - **Entonnoirs, comparateurs, redstone** : aucun effet.
 - Ne compte jamais comme un lit pour les villageois (pas de point d'intérêt), et n'est pas dans le tag `#minecraft:beds`.
 

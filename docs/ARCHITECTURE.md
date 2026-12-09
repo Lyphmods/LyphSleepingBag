@@ -17,20 +17,23 @@ neoforge/      point d'entrée et code propre à NeoForge
 |---|---|---|
 | `LyphSleepingBag` | common | Identifiant du mod, journal, `init()` appelé par chaque loader |
 | `platform.Registrar` | common | Enregistre une valeur dans un registre ; chaque loader fournit la sienne |
-| `item.SleepingBagItem` | common | L'objet d'une couleur (une instance par couleur, comme les lits) |
+| `item.SleepingBagItem` | common | L'objet d'une couleur (une instance par couleur, comme les lits) ; clic droit sur le dessus d'un bloc → `SleepService` |
 | `item.SleepingBagItems` | common | Les 16 objets en ordre des colorants, leur enregistrement, les onglets créatifs où ils vont |
+| `core.UnrollRefusal` | common | Règles pures : premier refus (sol, fluide, place, plancher) avant les règles du lit, testées par JUnit |
+| `block.SleepingBagBlock` | common | Bloc déroulé (`AbstractBedBlock`) : pied et tête, couleur dans l'état, règle du lit de paille, réenroulement (`destroyOnLeave`), incassable sauf en créatif, refus sans explosion (`destroyOnUse`), « occupé » pour les autres |
+| `block.SleepingBagBlockEntity` | common | Sur la tête : UUID du propriétaire ; réenroule le sac dès que le propriétaire ne dort plus ici (filet de sécurité) |
+| `block.SleepingBagBlocks` | common | Enregistrement du bloc et de son type d'entité de bloc |
+| `sleep.SleepService` | common | Dérouler et dormir : nos refus, puis `startSleepInBed` avec la règle du lit de paille ; annule la pose si le jeu refuse |
 | `LyphSleepingBagFabric` | fabric | Point d'entrée Fabric : enregistre directement, ajoute aux onglets (`CreativeModeTabEvents`) |
 | `LyphSleepingBagNeoForge` | neoforge | Point d'entrée NeoForge : enregistre dans `RegisterEvent`, ajoute aux onglets (`BuildCreativeModeTabContentsEvent`) |
 
 ## Ressources (`common/src/main/resources`)
 Par couleur : définition d'objet `items/<couleur>_sleeping_bag.json` (un seul modèle, teinte constante = couleur de colorant du jeu), recette `<couleur>_sleeping_bag.json`, teinture `dye_<couleur>_sleeping_bag.json` (forme des recettes `dye_<couleur>_bed` vanilla). Communs : modèle `item/sleeping_bag` (calque 0 teinté, calque 1 sangles), tag `sleeping_bags`, traductions anglais et français. Textures provisoires (STYLE.md).
 
-## Prévu (étapes 1 à 3 de la ROADMAP)
+## Prévu (étape 3)
 | Élément | Package | Responsabilité |
 |---|---|---|
-| Règles pures (orphelin ou pas, ordre des refus, géométrie pied/tête) | `core` | Décisions testables sans Minecraft |
-| `SleepingBagItem#useOn` | `item` | Clic droit sur un bloc → `SleepService` |
-| `SleepingBagBlock` (hérite d'`AbstractBedBlock`) | `block` | Le bloc déroulé, propriété `color`, sans objet, ne fait rien tomber, hauteur de sommeil basse |
-| `SleepingBagBlockEntity` | `block` | Sur la tête : UUID du propriétaire ; à chaque tick serveur, disparaît si le propriétaire ne dort plus ici |
-| `SleepService` | `sleep` | Vérifie le §6 de SPEC.md, pose les deux cases, appelle `startSleepInBed` avec la `BedRule` dérivée, annule la pose en cas de refus |
 | `SleepingBags` | `api` | Façade publique (SPEC.md §11), délègue à `SleepService` |
+
+## CI
+`.github/smoke-server.sh` : démarre un serveur dédié par loader (DECISIONS.md).
