@@ -5,10 +5,12 @@ Vue courte. Le détail est dans [ROADMAP.md](ROADMAP.md), le comportement attend
 _Dernière mise à jour : 2026-12-09._
 
 ## Priorités
-1. **Étape 1** : l'objet (ROADMAP.md).
+1. Vérification en jeu de l'étape 1 par Lyphmeno.
+2. **Étape 2** : dormir (ROADMAP.md).
 
 ## À vérifier en jeu (Lyphmeno)
 - Le mod se charge sur Fabric et sur NeoForge (IN_GAME_TESTING.md, « Mise en place »).
+- L'objet : onglets, couleurs, noms, recettes, teinture (IN_GAME_TESTING.md, « Étape 1 »).
 
 ## À décider (Lyphmeno)
 - Licence du mod.

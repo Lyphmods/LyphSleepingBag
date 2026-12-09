@@ -9,7 +9,7 @@ Chaque étape se termine par une CI verte sur les deux loaders et une vérificat
 - [ ] Vérification en jeu : le mod se charge sur les deux loaders
 
 ## Étapes suivantes
-1. **L'objet** : enregistrement commun aux deux loaders (`platform`), 16 objets, textures provisoires, recette et teinture, onglets créatifs, traductions (anglais, français).
+1. ✅ code, CI verte (2026-12-09), à vérifier en jeu — **L'objet** : enregistrement commun aux deux loaders (`platform`), 16 objets, textures provisoires, recette et teinture, onglets créatifs, traductions (anglais, français).
 2. **Dormir** : bloc déroulé (`AbstractBedBlock`) et son entité, pose depuis la main avec les refus du §6, sommeil par `startSleepInBed` avec la `BedRule` sans point de réapparition, refus sans explosion hors de l'Overworld, réenroulement au tick suivant, nettoyage des orphelins, propriétaire seul. Règles pures dans `core` avec tests ; GameTests serveur si le temps le permet.
 3. **API publique** : `SleepingBags` (SPEC.md §11), doc d'intégration pour LyphBackpack, choix de la distribution du jar d'API.
 4. **Visuels définitifs** (design de Lyphmeno et de sa compagne).
