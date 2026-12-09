@@ -14,5 +14,11 @@
   "item.lyph_sleepingbag.brown_sleeping_bag": "Brown Sleeping Bag",
   "item.lyph_sleepingbag.green_sleeping_bag": "Green Sleeping Bag",
   "item.lyph_sleepingbag.red_sleeping_bag": "Red Sleeping Bag",
-  "item.lyph_sleepingbag.black_sleeping_bag": "Black Sleeping Bag"
+  "item.lyph_sleepingbag.black_sleeping_bag": "Black Sleeping Bag",
+  "block.lyph_sleepingbag.sleeping_bag": "Sleeping Bag",
+  "message.lyph_sleepingbag.not_on_ground": "You need to stand on the ground",
+  "message.lyph_sleepingbag.in_fluid": "You cannot sleep in water",
+  "message.lyph_sleepingbag.no_room": "There is not enough room here",
+  "message.lyph_sleepingbag.no_floor": "You need flat ground",
+  "message.lyph_sleepingbag.cannot_sleep_here": "You cannot sleep here"
 }

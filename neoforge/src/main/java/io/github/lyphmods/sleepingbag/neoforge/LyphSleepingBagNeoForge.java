@@ -1,6 +1,7 @@
 package io.github.lyphmods.sleepingbag.neoforge;
 
 import io.github.lyphmods.sleepingbag.LyphSleepingBag;
+import io.github.lyphmods.sleepingbag.block.SleepingBagBlocks;
 import io.github.lyphmods.sleepingbag.item.SleepingBagItem;
 import io.github.lyphmods.sleepingbag.item.SleepingBagItems;
 import net.minecraft.core.registries.Registries;
@@ -21,6 +22,8 @@ public final class LyphSleepingBagNeoForge {
 	}
 
 	private static void register(RegisterEvent event) {
+		event.register(Registries.BLOCK, helper -> SleepingBagBlocks.registerBlocks(helper::register));
+		event.register(Registries.BLOCK_ENTITY_TYPE, helper -> SleepingBagBlocks.registerBlockEntityTypes(helper::register));
 		event.register(Registries.ITEM, helper -> SleepingBagItems.register(helper::register));
 	}
 

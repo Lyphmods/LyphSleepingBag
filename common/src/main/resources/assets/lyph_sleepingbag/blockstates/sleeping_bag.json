@@ -1,0 +1,484 @@
+{
+  "variants": {
+    "color=white,facing=south,part=foot": {
+      "model": "lyph_sleepingbag:block/white_sleeping_bag_foot"
+    },
+    "color=white,facing=south,part=head": {
+      "model": "lyph_sleepingbag:block/white_sleeping_bag_head"
+    },
+    "color=white,facing=west,part=foot": {
+      "model": "lyph_sleepingbag:block/white_sleeping_bag_foot",
+      "y": 90
+    },
+    "color=white,facing=west,part=head": {
+      "model": "lyph_sleepingbag:block/white_sleeping_bag_head",
+      "y": 90
+    },
+    "color=white,facing=north,part=foot": {
+      "model": "lyph_sleepingbag:block/white_sleeping_bag_foot",
+      "y": 180
+    },
+    "color=white,facing=north,part=head": {
+      "model": "lyph_sleepingbag:block/white_sleeping_bag_head",
+      "y": 180
+    },
+    "color=white,facing=east,part=foot": {
+      "model": "lyph_sleepingbag:block/white_sleeping_bag_foot",
+      "y": 270
+    },
+    "color=white,facing=east,part=head": {
+      "model": "lyph_sleepingbag:block/white_sleeping_bag_head",
+      "y": 270
+    },
+    "color=orange,facing=south,part=foot": {
+      "model": "lyph_sleepingbag:block/orange_sleeping_bag_foot"
+    },
+    "color=orange,facing=south,part=head": {
+      "model": "lyph_sleepingbag:block/orange_sleeping_bag_head"
+    },
+    "color=orange,facing=west,part=foot": {
+      "model": "lyph_sleepingbag:block/orange_sleeping_bag_foot",
+      "y": 90
+    },
+    "color=orange,facing=west,part=head": {
+      "model": "lyph_sleepingbag:block/orange_sleeping_bag_head",
+      "y": 90
+    },
+    "color=orange,facing=north,part=foot": {
+      "model": "lyph_sleepingbag:block/orange_sleeping_bag_foot",
+      "y": 180
+    },
+    "color=orange,facing=north,part=head": {
+      "model": "lyph_sleepingbag:block/orange_sleeping_bag_head",
+      "y": 180
+    },
+    "color=orange,facing=east,part=foot": {
+      "model": "lyph_sleepingbag:block/orange_sleeping_bag_foot",
+      "y": 270
+    },
+    "color=orange,facing=east,part=head": {
+      "model": "lyph_sleepingbag:block/orange_sleeping_bag_head",
+      "y": 270
+    },
+    "color=magenta,facing=south,part=foot": {
+      "model": "lyph_sleepingbag:block/magenta_sleeping_bag_foot"
+    },
+    "color=magenta,facing=south,part=head": {
+      "model": "lyph_sleepingbag:block/magenta_sleeping_bag_head"
+    },
+    "color=magenta,facing=west,part=foot": {
+      "model": "lyph_sleepingbag:block/magenta_sleeping_bag_foot",
+      "y": 90
+    },
+    "color=magenta,facing=west,part=head": {
+      "model": "lyph_sleepingbag:block/magenta_sleeping_bag_head",
+      "y": 90
+    },
+    "color=magenta,facing=north,part=foot": {
+      "model": "lyph_sleepingbag:block/magenta_sleeping_bag_foot",
+      "y": 180
+    },
+    "color=magenta,facing=north,part=head": {
+      "model": "lyph_sleepingbag:block/magenta_sleeping_bag_head",
+      "y": 180
+    },
+    "color=magenta,facing=east,part=foot": {
+      "model": "lyph_sleepingbag:block/magenta_sleeping_bag_foot",
+      "y": 270
+    },
+    "color=magenta,facing=east,part=head": {
+      "model": "lyph_sleepingbag:block/magenta_sleeping_bag_head",
+      "y": 270
+    },
+    "color=light_blue,facing=south,part=foot": {
+      "model": "lyph_sleepingbag:block/light_blue_sleeping_bag_foot"
+    },
+    "color=light_blue,facing=south,part=head": {
+      "model": "lyph_sleepingbag:block/light_blue_sleeping_bag_head"
+    },
+    "color=light_blue,facing=west,part=foot": {
+      "model": "lyph_sleepingbag:block/light_blue_sleeping_bag_foot",
+      "y": 90
+    },
+    "color=light_blue,facing=west,part=head": {
+      "model": "lyph_sleepingbag:block/light_blue_sleeping_bag_head",
+      "y": 90
+    },
+    "color=light_blue,facing=north,part=foot": {
+      "model": "lyph_sleepingbag:block/light_blue_sleeping_bag_foot",
+      "y": 180
+    },
+    "color=light_blue,facing=north,part=head": {
+      "model": "lyph_sleepingbag:block/light_blue_sleeping_bag_head",
+      "y": 180
+    },
+    "color=light_blue,facing=east,part=foot": {
+      "model": "lyph_sleepingbag:block/light_blue_sleeping_bag_foot",
+      "y": 270
+    },
+    "color=light_blue,facing=east,part=head": {
+      "model": "lyph_sleepingbag:block/light_blue_sleeping_bag_head",
+      "y": 270
+    },
+    "color=yellow,facing=south,part=foot": {
+      "model": "lyph_sleepingbag:block/yellow_sleeping_bag_foot"
+    },
+    "color=yellow,facing=south,part=head": {
+      "model": "lyph_sleepingbag:block/yellow_sleeping_bag_head"
+    },
+    "color=yellow,facing=west,part=foot": {
+      "model": "lyph_sleepingbag:block/yellow_sleeping_bag_foot",
+      "y": 90
+    },
+    "color=yellow,facing=west,part=head": {
+      "model": "lyph_sleepingbag:block/yellow_sleeping_bag_head",
+      "y": 90
+    },
+    "color=yellow,facing=north,part=foot": {
+      "model": "lyph_sleepingbag:block/yellow_sleeping_bag_foot",
+      "y": 180
+    },
+    "color=yellow,facing=north,part=head": {
+      "model": "lyph_sleepingbag:block/yellow_sleeping_bag_head",
+      "y": 180
+    },
+    "color=yellow,facing=east,part=foot": {
+      "model": "lyph_sleepingbag:block/yellow_sleeping_bag_foot",
+      "y": 270
+    },
+    "color=yellow,facing=east,part=head": {
+      "model": "lyph_sleepingbag:block/yellow_sleeping_bag_head",
+      "y": 270
+    },
+    "color=lime,facing=south,part=foot": {
+      "model": "lyph_sleepingbag:block/lime_sleeping_bag_foot"
+    },
+    "color=lime,facing=south,part=head": {
+      "model": "lyph_sleepingbag:block/lime_sleeping_bag_head"
+    },
+    "color=lime,facing=west,part=foot": {
+      "model": "lyph_sleepingbag:block/lime_sleeping_bag_foot",
+      "y": 90
+    },
+    "color=lime,facing=west,part=head": {
+      "model": "lyph_sleepingbag:block/lime_sleeping_bag_head",
+      "y": 90
+    },
+    "color=lime,facing=north,part=foot": {
+      "model": "lyph_sleepingbag:block/lime_sleeping_bag_foot",
+      "y": 180
+    },
+    "color=lime,facing=north,part=head": {
+      "model": "lyph_sleepingbag:block/lime_sleeping_bag_head",
+      "y": 180
+    },
+    "color=lime,facing=east,part=foot": {
+      "model": "lyph_sleepingbag:block/lime_sleeping_bag_foot",
+      "y": 270
+    },
+    "color=lime,facing=east,part=head": {
+      "model": "lyph_sleepingbag:block/lime_sleeping_bag_head",
+      "y": 270
+    },
+    "color=pink,facing=south,part=foot": {
+      "model": "lyph_sleepingbag:block/pink_sleeping_bag_foot"
+    },
+    "color=pink,facing=south,part=head": {
+      "model": "lyph_sleepingbag:block/pink_sleeping_bag_head"
+    },
+    "color=pink,facing=west,part=foot": {
+      "model": "lyph_sleepingbag:block/pink_sleeping_bag_foot",
+      "y": 90
+    },
+    "color=pink,facing=west,part=head": {
+      "model": "lyph_sleepingbag:block/pink_sleeping_bag_head",
+      "y": 90
+    },
+    "color=pink,facing=north,part=foot": {
+      "model": "lyph_sleepingbag:block/pink_sleeping_bag_foot",
+      "y": 180
+    },
+    "color=pink,facing=north,part=head": {
+      "model": "lyph_sleepingbag:block/pink_sleeping_bag_head",
+      "y": 180
+    },
+    "color=pink,facing=east,part=foot": {
+      "model": "lyph_sleepingbag:block/pink_sleeping_bag_foot",
+      "y": 270
+    },
+    "color=pink,facing=east,part=head": {
+      "model": "lyph_sleepingbag:block/pink_sleeping_bag_head",
+      "y": 270
+    },
+    "color=gray,facing=south,part=foot": {
+      "model": "lyph_sleepingbag:block/gray_sleeping_bag_foot"
+    },
+    "color=gray,facing=south,part=head": {
+      "model": "lyph_sleepingbag:block/gray_sleeping_bag_head"
+    },
+    "color=gray,facing=west,part=foot": {
+      "model": "lyph_sleepingbag:block/gray_sleeping_bag_foot",
+      "y": 90
+    },
+    "color=gray,facing=west,part=head": {
+      "model": "lyph_sleepingbag:block/gray_sleeping_bag_head",
+      "y": 90
+    },
+    "color=gray,facing=north,part=foot": {
+      "model": "lyph_sleepingbag:block/gray_sleeping_bag_foot",
+      "y": 180
+    },
+    "color=gray,facing=north,part=head": {
+      "model": "lyph_sleepingbag:block/gray_sleeping_bag_head",
+      "y": 180
+    },
+    "color=gray,facing=east,part=foot": {
+      "model": "lyph_sleepingbag:block/gray_sleeping_bag_foot",
+      "y": 270
+    },
+    "color=gray,facing=east,part=head": {
+      "model": "lyph_sleepingbag:block/gray_sleeping_bag_head",
+      "y": 270
+    },
+    "color=light_gray,facing=south,part=foot": {
+      "model": "lyph_sleepingbag:block/light_gray_sleeping_bag_foot"
+    },
+    "color=light_gray,facing=south,part=head": {
+      "model": "lyph_sleepingbag:block/light_gray_sleeping_bag_head"
+    },
+    "color=light_gray,facing=west,part=foot": {
+      "model": "lyph_sleepingbag:block/light_gray_sleeping_bag_foot",
+      "y": 90
+    },
+    "color=light_gray,facing=west,part=head": {
+      "model": "lyph_sleepingbag:block/light_gray_sleeping_bag_head",
+      "y": 90
+    },
+    "color=light_gray,facing=north,part=foot": {
+      "model": "lyph_sleepingbag:block/light_gray_sleeping_bag_foot",
+      "y": 180
+    },
+    "color=light_gray,facing=north,part=head": {
+      "model": "lyph_sleepingbag:block/light_gray_sleeping_bag_head",
+      "y": 180
+    },
+    "color=light_gray,facing=east,part=foot": {
+      "model": "lyph_sleepingbag:block/light_gray_sleeping_bag_foot",
+      "y": 270
+    },
+    "color=light_gray,facing=east,part=head": {
+      "model": "lyph_sleepingbag:block/light_gray_sleeping_bag_head",
+      "y": 270
+    },
+    "color=cyan,facing=south,part=foot": {
+      "model": "lyph_sleepingbag:block/cyan_sleeping_bag_foot"
+    },
+    "color=cyan,facing=south,part=head": {
+      "model": "lyph_sleepingbag:block/cyan_sleeping_bag_head"
+    },
+    "color=cyan,facing=west,part=foot": {
+      "model": "lyph_sleepingbag:block/cyan_sleeping_bag_foot",
+      "y": 90
+    },
+    "color=cyan,facing=west,part=head": {
+      "model": "lyph_sleepingbag:block/cyan_sleeping_bag_head",
+      "y": 90
+    },
+    "color=cyan,facing=north,part=foot": {
+      "model": "lyph_sleepingbag:block/cyan_sleeping_bag_foot",
+      "y": 180
+    },
+    "color=cyan,facing=north,part=head": {
+      "model": "lyph_sleepingbag:block/cyan_sleeping_bag_head",
+      "y": 180
+    },
+    "color=cyan,facing=east,part=foot": {
+      "model": "lyph_sleepingbag:block/cyan_sleeping_bag_foot",
+      "y": 270
+    },
+    "color=cyan,facing=east,part=head": {
+      "model": "lyph_sleepingbag:block/cyan_sleeping_bag_head",
+      "y": 270
+    },
+    "color=purple,facing=south,part=foot": {
+      "model": "lyph_sleepingbag:block/purple_sleeping_bag_foot"
+    },
+    "color=purple,facing=south,part=head": {
+      "model": "lyph_sleepingbag:block/purple_sleeping_bag_head"
+    },
+    "color=purple,facing=west,part=foot": {
+      "model": "lyph_sleepingbag:block/purple_sleeping_bag_foot",
+      "y": 90
+    },
+    "color=purple,facing=west,part=head": {
+      "model": "lyph_sleepingbag:block/purple_sleeping_bag_head",
+      "y": 90
+    },
+    "color=purple,facing=north,part=foot": {
+      "model": "lyph_sleepingbag:block/purple_sleeping_bag_foot",
+      "y": 180
+    },
+    "color=purple,facing=north,part=head": {
+      "model": "lyph_sleepingbag:block/purple_sleeping_bag_head",
+      "y": 180
+    },
+    "color=purple,facing=east,part=foot": {
+      "model": "lyph_sleepingbag:block/purple_sleeping_bag_foot",
+      "y": 270
+    },
+    "color=purple,facing=east,part=head": {
+      "model": "lyph_sleepingbag:block/purple_sleeping_bag_head",
+      "y": 270
+    },
+    "color=blue,facing=south,part=foot": {
+      "model": "lyph_sleepingbag:block/blue_sleeping_bag_foot"
+    },
+    "color=blue,facing=south,part=head": {
+      "model": "lyph_sleepingbag:block/blue_sleeping_bag_head"
+    },
+    "color=blue,facing=west,part=foot": {
+      "model": "lyph_sleepingbag:block/blue_sleeping_bag_foot",
+      "y": 90
+    },
+    "color=blue,facing=west,part=head": {
+      "model": "lyph_sleepingbag:block/blue_sleeping_bag_head",
+      "y": 90
+    },
+    "color=blue,facing=north,part=foot": {
+      "model": "lyph_sleepingbag:block/blue_sleeping_bag_foot",
+      "y": 180
+    },
+    "color=blue,facing=north,part=head": {
+      "model": "lyph_sleepingbag:block/blue_sleeping_bag_head",
+      "y": 180
+    },
+    "color=blue,facing=east,part=foot": {
+      "model": "lyph_sleepingbag:block/blue_sleeping_bag_foot",
+      "y": 270
+    },
+    "color=blue,facing=east,part=head": {
+      "model": "lyph_sleepingbag:block/blue_sleeping_bag_head",
+      "y": 270
+    },
+    "color=brown,facing=south,part=foot": {
+      "model": "lyph_sleepingbag:block/brown_sleeping_bag_foot"
+    },
+    "color=brown,facing=south,part=head": {
+      "model": "lyph_sleepingbag:block/brown_sleeping_bag_head"
+    },
+    "color=brown,facing=west,part=foot": {
+      "model": "lyph_sleepingbag:block/brown_sleeping_bag_foot",
+      "y": 90
+    },
+    "color=brown,facing=west,part=head": {
+      "model": "lyph_sleepingbag:block/brown_sleeping_bag_head",
+      "y": 90
+    },
+    "color=brown,facing=north,part=foot": {
+      "model": "lyph_sleepingbag:block/brown_sleeping_bag_foot",
+      "y": 180
+    },
+    "color=brown,facing=north,part=head": {
+      "model": "lyph_sleepingbag:block/brown_sleeping_bag_head",
+      "y": 180
+    },
+    "color=brown,facing=east,part=foot": {
+      "model": "lyph_sleepingbag:block/brown_sleeping_bag_foot",
+      "y": 270
+    },
+    "color=brown,facing=east,part=head": {
+      "model": "lyph_sleepingbag:block/brown_sleeping_bag_head",
+      "y": 270
+    },
+    "color=green,facing=south,part=foot": {
+      "model": "lyph_sleepingbag:block/green_sleeping_bag_foot"
+    },
+    "color=green,facing=south,part=head": {
+      "model": "lyph_sleepingbag:block/green_sleeping_bag_head"
+    },
+    "color=green,facing=west,part=foot": {
+      "model": "lyph_sleepingbag:block/green_sleeping_bag_foot",
+      "y": 90
+    },
+    "color=green,facing=west,part=head": {
+      "model": "lyph_sleepingbag:block/green_sleeping_bag_head",
+      "y": 90
+    },
+    "color=green,facing=north,part=foot": {
+      "model": "lyph_sleepingbag:block/green_sleeping_bag_foot",
+      "y": 180
+    },
+    "color=green,facing=north,part=head": {
+      "model": "lyph_sleepingbag:block/green_sleeping_bag_head",
+      "y": 180
+    },
+    "color=green,facing=east,part=foot": {
+      "model": "lyph_sleepingbag:block/green_sleeping_bag_foot",
+      "y": 270
+    },
+    "color=green,facing=east,part=head": {
+      "model": "lyph_sleepingbag:block/green_sleeping_bag_head",
+      "y": 270
+    },
+    "color=red,facing=south,part=foot": {
+      "model": "lyph_sleepingbag:block/red_sleeping_bag_foot"
+    },
+    "color=red,facing=south,part=head": {
+      "model": "lyph_sleepingbag:block/red_sleeping_bag_head"
+    },
+    "color=red,facing=west,part=foot": {
+      "model": "lyph_sleepingbag:block/red_sleeping_bag_foot",
+      "y": 90
+    },
+    "color=red,facing=west,part=head": {
+      "model": "lyph_sleepingbag:block/red_sleeping_bag_head",
+      "y": 90
+    },
+    "color=red,facing=north,part=foot": {
+      "model": "lyph_sleepingbag:block/red_sleeping_bag_foot",
+      "y": 180
+    },
+    "color=red,facing=north,part=head": {
+      "model": "lyph_sleepingbag:block/red_sleeping_bag_head",
+      "y": 180
+    },
+    "color=red,facing=east,part=foot": {
+      "model": "lyph_sleepingbag:block/red_sleeping_bag_foot",
+      "y": 270
+    },
+    "color=red,facing=east,part=head": {
+      "model": "lyph_sleepingbag:block/red_sleeping_bag_head",
+      "y": 270
+    },
+    "color=black,facing=south,part=foot": {
+      "model": "lyph_sleepingbag:block/black_sleeping_bag_foot"
+    },
+    "color=black,facing=south,part=head": {
+      "model": "lyph_sleepingbag:block/black_sleeping_bag_head"
+    },
+    "color=black,facing=west,part=foot": {
+      "model": "lyph_sleepingbag:block/black_sleeping_bag_foot",
+      "y": 90
+    },
+    "color=black,facing=west,part=head": {
+      "model": "lyph_sleepingbag:block/black_sleeping_bag_head",
+      "y": 90
+    },
+    "color=black,facing=north,part=foot": {
+      "model": "lyph_sleepingbag:block/black_sleeping_bag_foot",
+      "y": 180
+    },
+    "color=black,facing=north,part=head": {
+      "model": "lyph_sleepingbag:block/black_sleeping_bag_head",
+      "y": 180
+    },
+    "color=black,facing=east,part=foot": {
+      "model": "lyph_sleepingbag:block/black_sleeping_bag_foot",
+      "y": 270
+    },
+    "color=black,facing=east,part=head": {
+      "model": "lyph_sleepingbag:block/black_sleeping_bag_head",
+      "y": 270
+    }
+  }
+}

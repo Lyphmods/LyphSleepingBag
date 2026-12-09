@@ -1,6 +1,7 @@
 package io.github.lyphmods.sleepingbag.fabric;
 
 import io.github.lyphmods.sleepingbag.LyphSleepingBag;
+import io.github.lyphmods.sleepingbag.block.SleepingBagBlocks;
 import io.github.lyphmods.sleepingbag.item.SleepingBagItems;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
@@ -12,6 +13,8 @@ import net.minecraft.world.level.ItemLike;
 public final class LyphSleepingBagFabric implements ModInitializer {
 	@Override
 	public void onInitialize() {
+		SleepingBagBlocks.registerBlocks((key, block) -> Registry.register(BuiltInRegistries.BLOCK, key, block));
+		SleepingBagBlocks.registerBlockEntityTypes((key, type) -> Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, key, type));
 		SleepingBagItems.register((key, item) -> Registry.register(BuiltInRegistries.ITEM, key, item));
 		ItemLike[] bags = SleepingBagItems.all().toArray(ItemLike[]::new);
 		for (var tab : SleepingBagItems.CREATIVE_TABS) {

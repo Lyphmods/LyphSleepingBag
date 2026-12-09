@@ -1,0 +1,6 @@
+{
+  "parent": "lyph_sleepingbag:block/sleeping_bag_head",
+  "textures": {
+    "wool": "minecraft:block/purple_wool"
+  }
+}

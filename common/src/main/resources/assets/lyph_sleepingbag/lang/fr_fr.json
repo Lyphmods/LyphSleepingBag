@@ -14,5 +14,11 @@
   "item.lyph_sleepingbag.brown_sleeping_bag": "Sac de couchage marron",
   "item.lyph_sleepingbag.green_sleeping_bag": "Sac de couchage vert",
   "item.lyph_sleepingbag.red_sleeping_bag": "Sac de couchage rouge",
-  "item.lyph_sleepingbag.black_sleeping_bag": "Sac de couchage noir"
+  "item.lyph_sleepingbag.black_sleeping_bag": "Sac de couchage noir",
+  "block.lyph_sleepingbag.sleeping_bag": "Sac de couchage",
+  "message.lyph_sleepingbag.not_on_ground": "Il faut \u00eatre au sol",
+  "message.lyph_sleepingbag.in_fluid": "Impossible de dormir dans l'eau",
+  "message.lyph_sleepingbag.no_room": "Pas assez de place ici",
+  "message.lyph_sleepingbag.no_floor": "Il faut un sol plat",
+  "message.lyph_sleepingbag.cannot_sleep_here": "Vous ne pouvez pas dormir ici"
 }
