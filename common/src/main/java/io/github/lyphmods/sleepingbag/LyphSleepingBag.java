@@ -1,5 +1,6 @@
 package io.github.lyphmods.sleepingbag;
 
+import io.github.lyphmods.sleepingbag.api.SleepingBags;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -9,7 +10,7 @@ import org.slf4j.LoggerFactory;
  * so registration and wiring live in common code and are written only once.
  */
 public final class LyphSleepingBag {
-	public static final String MOD_ID = "lyph_sleepingbag";
+	public static final String MOD_ID = SleepingBags.MOD_ID;
 	public static final Logger LOG = LoggerFactory.getLogger(MOD_ID);
 
 	private LyphSleepingBag() {
