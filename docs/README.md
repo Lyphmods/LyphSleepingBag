@@ -1,15 +1,15 @@
 # Documentation — index
 
-| Document | Contenu | Quand le lire |
+| Document | Contents | When to read it |
 |---|---|---|
-| [../CLAUDE.md](../CLAUDE.md) | Règles du projet pour les agents | Au début de chaque session |
-| [Lyphmods/handbook](https://github.com/Lyphmods/handbook) | Règles communes à tous les mods Lyph | Au début de chaque session |
-| [TODO.md](TODO.md) | Vue courte de ce qui reste, par qui | Au début de chaque session |
-| [SPEC.md](SPEC.md) | Comportement du mod, cas limites, API publique | Avant de coder une fonctionnalité |
-| [API.md](API.md) | API publique : ce qu'elle offre, comment un autre mod l'utilise | Avant de toucher au package `api` ou d'intégrer le mod ailleurs |
-| [ROADMAP.md](ROADMAP.md) | Étapes, ce qui est fait, ce qui reste, dette technique | Pour savoir quoi faire ensuite |
-| [DECISIONS.md](DECISIONS.md) | Décisions prises, avec leur raison | Avant de remettre un choix en cause |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Modules, packages et responsabilités | Avant de toucher à plusieurs modules |
-| [COMPATIBILITY.md](COMPATIBILITY.md) | Mixins et leurs risques, mods Lyph et autres mods concernés, état testé | Avant d'ajouter un mixin ou une compat |
-| [PORTING.md](PORTING.md) | Points de contact avec Minecraft et les loaders, procédure de portage | À chaque nouvelle version du jeu |
-| [IN_GAME_TESTING.md](IN_GAME_TESTING.md) | Ce que Lyphmeno doit vérifier en jeu, et comment | Quand quelque chose doit être vu en jeu |
+| [../CLAUDE.md](../CLAUDE.md) | Project rules for agents | At the start of every session |
+| [Lyphmods/handbook](https://github.com/Lyphmods/handbook) | Rules shared by all Lyph mods | At the start of every session |
+| [TODO.md](TODO.md) | Short view of what is left, by whom | At the start of every session |
+| [SPEC.md](SPEC.md) | The mod's behaviour, edge cases, public API | Before coding a feature |
+| [API.md](API.md) | Public API: what it offers, how another mod uses it | Before touching the `api` package or integrating the mod elsewhere |
+| [ROADMAP.md](ROADMAP.md) | Steps, what is done, what is left, technical debt | To know what to do next |
+| [DECISIONS.md](DECISIONS.md) | Decisions taken, with their reason | Before questioning a choice |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Modules, packages and responsibilities | Before touching several modules |
+| [COMPATIBILITY.md](COMPATIBILITY.md) | Mixins and their risks, Lyph mods and other mods concerned, tested state | Before adding a mixin or a compat |
+| [PORTING.md](PORTING.md) | Contact points with Minecraft and the loaders, porting procedure | At every new game version |
+| [IN_GAME_TESTING.md](IN_GAME_TESTING.md) | What Lyphmeno must check in game, and how | When something must be seen in game |

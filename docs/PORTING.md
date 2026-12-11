@@ -1,36 +1,35 @@
-# Portage vers une nouvelle version de Minecraft
+# Porting to a new Minecraft version
 
-## Procédure
-1. Mettre à jour `gradle.properties` : `minecraft_version`, `minecraft_version_range`, `neo_form_version`, puis Fabric (https://fabricmc.net/develop) et NeoForge (https://projects.neoforged.net/neoforged/neoforge), et au besoin Loom et ModDevGradle. Reprendre d'abord les changements de configuration faits dans LyphBackpack s'il a déjà été porté.
-2. `./gradlew build` : corriger les erreurs de compilation en suivant l'inventaire ci-dessous, `common` d'abord, puis chaque loader.
-3. Vérifier chaque mixin (COMPATIBILITY.md) dans les nouvelles sources (aucun pour l'instant).
-4. **Relire `ServerPlayer#startSleepInBed` et `AbstractBedBlock`** dans les nouvelles sources : ils portent les règles du lit (DECISIONS.md). Vérifier que la règle du lit de paille (`EnvironmentAttributes.STRAW_BED_RULE`) existe toujours et ne définit toujours pas le point de réapparition dans les données des dimensions (dépôt misode/mcmeta, `data/minecraft/dimension_type/`).
-5. Repasser IN_GAME_TESTING.md sur les deux loaders.
-6. Noter dans `DECISIONS.md` ce qui a changé. Si l'API publique (`api/`) a dû changer, c'est un changement cassant pour LyphBackpack (API.md, « Stabilité »).
+## Procedure
+1. Update `gradle.properties`: `minecraft_version`, `minecraft_version_range`, `neo_form_version`, then Fabric (https://fabricmc.net/develop) and NeoForge (https://projects.neoforged.net/neoforged/neoforge), and Loom and ModDevGradle if needed. First take the configuration changes made in LyphBackpack if it has already been ported.
+2. `./gradlew build`: fix the compile errors following the inventory below, `common` first, then each loader.
+3. Check each mixin (COMPATIBILITY.md) in the new sources (none for now).
+4. **Re-read `ServerPlayer#startSleepInBed` and `AbstractBedBlock`** in the new sources: they carry the bed rules (DECISIONS.md). Check that the straw bed rule (`EnvironmentAttributes.STRAW_BED_RULE`) still exists and still doesn't set the respawn point in the dimension data (misode/mcmeta repository, `data/minecraft/dimension_type/`).
+5. Go through IN_GAME_TESTING.md again on both loaders.
+6. Note in `DECISIONS.md` what changed. If the public API (`api/`) had to change, it is a breaking change for LyphBackpack (API.md, "Stability").
 
-## En attente
-- **26.4** : sorti le 2026-12-08 ; à faire dès que NeoForge publie une version 26.4 (Fabric API la suit déjà).
+## Pending
+- **26.4**: released on 2026-12-08; to do as soon as NeoForge publishes a 26.4 version (Fabric API already follows it).
 
-## Inventaire des points de contact avec Minecraft et les loaders
-| Classe ou méthode | Module | Utilisée par | Pourquoi |
+## Inventory of contact points with Minecraft and the loaders
+| Class or method | Module | Used by | Why |
 |---|---|---|---|
-| `net.fabricmc.api.ModInitializer` | fabric | `LyphSleepingBagFabric` | Point d'entrée Fabric |
-| `net.neoforged.fml.common.Mod` | neoforge | `LyphSleepingBagNeoForge` | Point d'entrée NeoForge |
-| `Item`, `Item.Properties#setId`, `DyeColor`, `ResourceKey`, `Identifier` | common | `SleepingBagItems` | Objets, identifiants |
-| Onglets vanilla `minecraft:colored_blocks`, `minecraft:functional_blocks` ; l'objet `minecraft:pink_bed` (cherché par identifiant : `Items.PINK_BED` n'existe pas en 26.3) | common | `SleepingBagItems`, les deux loaders | Place des sacs après les lits |
-| `Registry.register`, `BuiltInRegistries.ITEM` | fabric | `LyphSleepingBagFabric` | Enregistrement |
-| `CreativeModeTabEvents.modifyOutputEvent` (Fabric API) | fabric | `LyphSleepingBagFabric` | Onglets créatifs |
-| `RegisterEvent`, `BuildCreativeModeTabContentsEvent` | neoforge | `LyphSleepingBagNeoForge` | Enregistrement, onglets créatifs |
-| Formats JSON : définition d'objet (teinte `minecraft:constant`), `crafting_shaped`, `crafting_shapeless` | ressources | — | Vérifiés sur les données vanilla 26.3 (dépôt misode/mcmeta, tags `26.3-data` et `26.3-assets`) |
+| `net.fabricmc.api.ModInitializer` | fabric | `LyphSleepingBagFabric` | Fabric entry point |
+| `net.neoforged.fml.common.Mod` | neoforge | `LyphSleepingBagNeoForge` | NeoForge entry point |
+| `Item`, `Item.Properties#setId`, `DyeColor`, `ResourceKey`, `Identifier` | common | `SleepingBagItems` | Items, identifiers |
+| Vanilla tabs `minecraft:colored_blocks`, `minecraft:functional_blocks`; the `minecraft:pink_bed` item (looked up by id: `Items.PINK_BED` doesn't exist in 26.3) | common | `SleepingBagItems`, both loaders | Bags placed after the beds |
+| `Registry.register`, `BuiltInRegistries.ITEM` | fabric | `LyphSleepingBagFabric` | Registration |
+| `CreativeModeTabEvents.modifyOutputEvent` (Fabric API) | fabric | `LyphSleepingBagFabric` | Creative tabs |
+| `RegisterEvent`, `BuildCreativeModeTabContentsEvent` | neoforge | `LyphSleepingBagNeoForge` | Registration, creative tabs |
+| JSON formats: item definition (`minecraft:constant` tint), `crafting_shaped`, `crafting_shapeless` | resources | — | Checked against the vanilla 26.3 data (misode/mcmeta repository, tags `26.3-data` and `26.3-assets`) |
+| `AbstractBedBlock`: `getBedEnvironmentAttribute`, `destroyOnUse`, `destroyOnLeave`, `useWithoutItem`, `getDestroyProgress`, `updateShape`, `getShape`, `getCloneItemStack`, `createBlockStateDefinition` | common | `SleepingBagBlock` | The unrolled block; the game checks every tick that an `AbstractBedBlock` is at the sleeping position (`LivingEntity#checkBedExists`) |
+| `EnvironmentAttributes.STRAW_BED_RULE`, `BedRule#canSleep()`, `BedRule#errorMessage()` | common | `SleepingBagBlock`, `SleepService` | Straw bed rule |
+| `ServerPlayer#startSleepInBed(AbstractBedBlock, BlockState, BedRule, BlockPos)`, `Player.BedSleepingProblem#message()` | common | `SleepService` | Vanilla sleeping |
+| `BlockStateProperties.HORIZONTAL_FACING`, `BED_PART`, `OCCUPIED`; `EnumProperty.create` | common | `SleepingBagBlock` | Block states |
+| `BlockEntity#saveAdditional(ValueOutput)`, `loadAdditional(ValueInput)`, `UUIDUtil.CODEC`, `new BlockEntityType<>(factory, Set<Block>)` | common | `SleepingBagBlockEntity`, `SleepingBagBlocks` | The bag's owner |
+| `BlockBehaviour.Properties`: `noLootTable`, `pushReaction(PushReaction.POPPED)` (formerly `DESTROY`), `mapColor(Function)` | common | `SleepingBagBlocks` | Nothing drops, destroyed by pistons |
+| `ServerPlayer#stopSleepInBed(boolean, boolean)`, `LivingEntity#getSleepingPos()`, `Entity#blockPosition()`, `Entity#getDirection()` | common | `SleepingBags` | API: wake up, know where the player sleeps, where to unroll |
+| `Item#useOn(UseOnContext)` | common | `SleepingBagItem` | Unroll from the hand |
+| Tag `minecraft:washed_away_by_fluids` | resources | — | Washed away by water, like the straw bed |
 
-| `AbstractBedBlock` : `getBedEnvironmentAttribute`, `destroyOnUse`, `destroyOnLeave`, `useWithoutItem`, `getDestroyProgress`, `updateShape`, `getShape`, `getCloneItemStack`, `createBlockStateDefinition` | common | `SleepingBagBlock` | Le bloc déroulé ; le jeu vérifie à chaque tick qu'un `AbstractBedBlock` est à la position de sommeil (`LivingEntity#checkBedExists`) |
-| `EnvironmentAttributes.STRAW_BED_RULE`, `BedRule#canSleep()`, `BedRule#errorMessage()` | common | `SleepingBagBlock`, `SleepService` | Règle du lit de paille |
-| `ServerPlayer#startSleepInBed(AbstractBedBlock, BlockState, BedRule, BlockPos)`, `Player.BedSleepingProblem#message()` | common | `SleepService` | Le sommeil vanilla |
-| `BlockStateProperties.HORIZONTAL_FACING`, `BED_PART`, `OCCUPIED` ; `EnumProperty.create` | common | `SleepingBagBlock` | États du bloc |
-| `BlockEntity#saveAdditional(ValueOutput)`, `loadAdditional(ValueInput)`, `UUIDUtil.CODEC`, `new BlockEntityType<>(factory, Set<Block>)` | common | `SleepingBagBlockEntity`, `SleepingBagBlocks` | Propriétaire du sac |
-| `BlockBehaviour.Properties` : `noLootTable`, `pushReaction(PushReaction.POPPED)` (ancien `DESTROY`), `mapColor(Function)` | common | `SleepingBagBlocks` | Rien ne tombe, détruit par les pistons |
-| `ServerPlayer#stopSleepInBed(boolean, boolean)`, `LivingEntity#getSleepingPos()`, `Entity#blockPosition()`, `Entity#getDirection()` | common | `SleepingBags` | API : réveiller, savoir où dort le joueur, où dérouler |
-| `Item#useOn(UseOnContext)` | common | `SleepingBagItem` | Dérouler depuis la main |
-| Tag `minecraft:washed_away_by_fluids` | ressources | — | Emporté par l'eau, comme le lit de paille |
-
-Changements de 26.3 rencontrés : les blocs n'ont plus de `codec()` ; `PushReaction.DESTROY` est devenu `POPPED` ; `Items.PINK_BED` n'existe plus.
+26.3 changes met: blocks no longer have a `codec()`; `PushReaction.DESTROY` became `POPPED`; `Items.PINK_BED` no longer exists.

@@ -1,22 +1,22 @@
-# Ce qu'il reste à faire
+# What is left to do
 
-Vue courte. Le détail est dans [ROADMAP.md](ROADMAP.md), le comportement attendu dans [SPEC.md](SPEC.md). **À mettre à jour à chaque fin de tâche.**
+Short view. The details are in [ROADMAP.md](ROADMAP.md), the expected behaviour in [SPEC.md](SPEC.md). **Update at the end of every task.**
 
-_Dernière mise à jour : 2026-12-09._
+_Last updated: 2026-12-11._
 
-## Priorités
-1. Vérification en jeu des étapes 1 et 2 par Lyphmeno.
-2. **Étape 4** : visuels définitifs (Lyphmeno et sa compagne), puis branchement dans LyphBackpack (son étape 5, voir API.md).
+## Priorities
+1. In-game check of steps 1 and 2 by Lyphmeno.
+2. **Publish the API jar** to the Lyph Maven repository (`Lyphmods/maven`, handbook, ENGINEERING.md, 2026-12-10), so LyphBackpack can do its step 5.
+3. **Step 4**: final visuals (Lyphmeno and his partner).
 
-## À vérifier en jeu (Lyphmeno)
-- Le mod se charge sur Fabric et sur NeoForge (IN_GAME_TESTING.md, « Mise en place »).
-- L'objet : onglets, couleurs, noms, recettes, teinture (IN_GAME_TESTING.md, « Étape 1 »).
-- Dormir : réapparition jamais touchée, refus, réenroulement, multijoueur (IN_GAME_TESTING.md, « Étape 2 »).
+## To check in game (Lyphmeno)
+- The mod loads on Fabric and on NeoForge (IN_GAME_TESTING.md, "Setup").
+- The item: tabs, colours, names, recipes, dyeing (IN_GAME_TESTING.md, "Step 1").
+- Sleeping: respawn point never touched, refusals, rolling up, multiplayer (IN_GAME_TESTING.md, "Step 2").
 
-## À décider (Lyphmeno)
-- Licence du mod.
+## To decide (Lyphmeno)
+- The mod's licence.
 
-## Plus tard
-- Distribution du jar d'API pour LyphBackpack (avant son étape 5).
-- Portage vers Minecraft 26.4 dès que NeoForge le publie (DECISIONS.md).
-- Visuels définitifs.
+## Later
+- Port to Minecraft 26.4 as soon as NeoForge publishes it (DECISIONS.md).
+- Final visuals.

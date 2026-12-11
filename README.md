@@ -1,13 +1,13 @@
 # LyphSleepingBag
 
-Un sac de couchage dans l'esprit vanilla, pour Fabric et NeoForge (Minecraft 26.3) :
-- en **16 couleurs**, comme les lits ;
-- pour **passer la nuit n'importe où**, avec les mêmes règles qu'un lit ;
-- **sans jamais toucher au point de réapparition** ;
-- il se **réenroule** au réveil : rien ne reste au sol.
+A sleeping bag in the vanilla spirit, for Fabric and NeoForge (Minecraft 26.3):
+- in **16 colours**, like beds;
+- to **skip the night anywhere**, with the same rules as a bed;
+- **never touching the respawn point**;
+- it **rolls itself back up** on waking: nothing stays on the ground.
 
-Autonome ; si [LyphBackpack](https://github.com/Lyphmods/LyphBackpack) est installé, le sac de couchage s'accroche au sac à dos.
+Standalone; if [LyphBackpack](https://github.com/Lyphmods/LyphBackpack) is installed, the sleeping bag hangs on the backpack.
 
-Fait partie des mods [Lyph](https://github.com/Lyphmods/handbook). En développement : visuels provisoires.
+Part of the [Lyph](https://github.com/Lyphmods/handbook) mods. In development: placeholder visuals.
 
-Documentation : [docs/README.md](docs/README.md).
+Documentation: [docs/README.md](docs/README.md).

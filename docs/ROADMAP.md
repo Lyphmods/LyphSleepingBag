@@ -1,18 +1,18 @@
-# Feuille de route
+# Roadmap
 
-Chaque étape se termine par une CI verte sur les deux loaders et une vérification en jeu par Lyphmeno (IN_GAME_TESTING.md). Comportement attendu : [SPEC.md](SPEC.md).
+Each step ends with CI green on both loaders and an in-game check by Lyphmeno (IN_GAME_TESTING.md). Expected behaviour: [SPEC.md](SPEC.md).
 
-## Étape en cours : 0. Mise en place
-- [x] Docs de départ et spécification
-- [x] Dépôt multiloader (`common/`, `fabric/`, `neoforge/`), Minecraft 26.3, CI verte sur les deux loaders
-- [x] Réponses aux questions ouvertes de la spécification
-- [ ] Vérification en jeu : le mod se charge sur les deux loaders
+## Current step: 0. Setup
+- [x] Starter docs and specification
+- [x] Multiloader repository (`common/`, `fabric/`, `neoforge/`), Minecraft 26.3, CI green on both loaders
+- [x] Answers to the specification's open questions
+- [ ] In-game check: the mod loads on both loaders
 
-## Étapes suivantes
-1. ✅ code, CI verte (2026-12-09), à vérifier en jeu — **L'objet** : enregistrement commun aux deux loaders (`platform`), 16 objets, textures provisoires, recette et teinture, onglets créatifs, traductions (anglais, français).
-2. ✅ code, CI verte et serveur démarré sur les deux loaders (2026-12-09), à vérifier en jeu — **Dormir** : bloc déroulé (`AbstractBedBlock`) et son entité, pose depuis la main avec les refus du §6, sommeil par `startSleepInBed` avec la `BedRule` sans point de réapparition, refus sans explosion hors de l'Overworld, réenroulement au tick suivant, nettoyage des orphelins, propriétaire seul. Règles pures dans `core` avec tests ; GameTests serveur si le temps le permet.
-3. ✅ code et CI verte (2026-12-09) ; testée en jeu avec LyphBackpack à son étape 5 — **API publique** : `SleepingBags` (SPEC.md §11), doc d'intégration pour LyphBackpack, choix de la distribution du jar d'API.
-4. **Visuels définitifs** (design de Lyphmeno et de sa compagne).
+## Next steps
+1. ✅ coded, CI green (2026-12-09), to check in game — **The item**: registration shared by both loaders (`platform`), 16 items, placeholder textures, recipe and dyeing, creative tabs, translations (English, French).
+2. ✅ coded, CI green and server started on both loaders (2026-12-09), to check in game — **Sleeping**: unrolled block (`AbstractBedBlock`) and its block entity, placing from the hand with the refusals of §6, sleeping through `startSleepInBed` with the `BedRule` without a respawn point, refused without explosion outside the Overworld, rolled up on the next tick, orphan cleanup, owner only. Pure rules in `core` with tests; server GameTests if time allows.
+3. ✅ coded and CI green (2026-12-09); tested in game with LyphBackpack at its step 5 — **Public API**: `SleepingBags` (SPEC.md §11), integration docs for LyphBackpack. Distribution of the API jar: through the Lyph Maven repository (handbook, 2026-12-10); publishing from CI still to do.
+4. **Final visuals** (design by Lyphmeno and his partner).
 
-## Dette technique
-- Pas de progrès de déblocage des recettes (`advancement/recipes/...`) : le livre de recettes ne les montre qu'une fois faites. À ajouter avec l'étape 2 ou par génération de données.
+## Technical debt
+- No recipe unlock advancements (`advancement/recipes/...`): the recipe book only shows the recipes once made. To add with data generation.

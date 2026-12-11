@@ -1,54 +1,56 @@
-# Décisions
+# Decisions
 
-Une entrée par décision : date, titre, ce qui est décidé, pourquoi, ce qui a été écarté. Ce qui est décidé ici ne change pas sans accord explicite de Lyphmeno. Les décisions communes à tous les mods sont dans Lyphmods/handbook.
+One entry per decision: date, title, what is decided, why, what was rejected. What is decided here does not change without Lyphmeno's explicit agreement. Decisions shared by all mods are in Lyphmods/handbook.
 
 ## 2026-12-09 — Fabric + NeoForge, Minecraft 26.3, Java 25
-Règle commune Lyph (handbook, ENGINEERING.md) : deux loaders dès le départ, organisation multiloader (Fabric Loom, ModDevGradle), sans Architectury. Configuration Gradle reprise de LyphBackpack (template/README.md du handbook), mêmes versions épinglées.
-Version : 26.3, la dernière disponible sur les deux loaders ; portage vers 26.4 dès que NeoForge le publie (PORTING.md).
+Shared Lyph rule (handbook, ENGINEERING.md): two loaders from the start, multiloader layout (Fabric Loom, ModDevGradle), without Architectury. Gradle configuration taken from LyphBackpack (the handbook's template/README.md), same pinned versions.
+Version: 26.3, the latest available on both loaders; port to 26.4 as soon as NeoForge publishes it (PORTING.md).
 
-## 2026-12-09 — Organisation des modules
-Même organisation que LyphBackpack (son DECISIONS.md, 2026-12-08) : `common/` compilé contre Minecraft vanilla (NeoForm) et inclus dans le jar de chaque loader ; `core` est un package vérifié par `CoreIsolationTest` ; séparation client par package (`client/`).
+## 2026-12-09 — Module layout
+Same layout as LyphBackpack (its DECISIONS.md, 2026-12-08): `common/` compiled against vanilla Minecraft (NeoForm) and included in each loader's jar; `core` is a package checked by `CoreIsolationTest`; client split by package (`client/`).
 
-## 2026-12-09 — Identifiants
-Mod ID `lyph_sleepingbag`, package `io.github.lyphmods.sleepingbag` (BRAND.md : `lyph_<nom>`, le nom en un mot comme dans le nom du mod). Objets `lyph_sleepingbag:<couleur>_sleeping_bag`, sur le modèle des lits (`minecraft:<couleur>_bed`). À ne plus changer après la première sortie.
+## 2026-12-09 — Identifiers
+Mod ID `lyph_sleepingbag`, package `io.github.lyphmods.sleepingbag` (BRAND.md: `lyph_<name>`, the name in one word as in the mod's name). Items `lyph_sleepingbag:<colour>_sleeping_bag`, modelled on beds (`minecraft:<colour>_bed`). Not to be changed after the first release.
 
-## 2026-12-09 — Comportement de base (demande de Lyphmeno)
-- Un objet sac de couchage en 16 couleurs, comme les lits.
-- Mêmes règles qu'un lit : la nuit ou par orage, pas de monstre proche, compte pour le pourcentage de joueurs endormis, fait passer la nuit, remet à zéro le compteur des phantoms.
-- **Jamais de point de réapparition** : ni nouveau point, ni message, et le point existant n'est pas touché.
-- Nether, End et dimensions où les lits explosent : refus simple, sans explosion.
-- Au réveil (matin, « Quitter le lit », dégâts, déconnexion), il se réenroule : pas de bloc oublié au sol. Un sac déroulé sans dormeur (après un crash) disparaît.
-- Personne d'autre ne peut se coucher dans le sac de couchage d'un joueur.
-- Une API publique et stable pour LyphBackpack (dérouler et dormir avec ce sac de couchage, couleur, réenroulement), utilisable sans dépendance à l'exécution.
-- Visuels provisoires ; le design viendra plus tard (Lyphmeno et sa compagne).
+## 2026-12-09 — Basic behaviour (Lyphmeno's request)
+- A sleeping bag item in 16 colours, like beds.
+- Same rules as a bed: at night or during a thunderstorm, no monster nearby, counts towards the percentage of sleeping players, skips the night, resets the phantom counter.
+- **Never a respawn point**: no new point, no message, and the existing point is not touched.
+- Nether, End and dimensions where beds explode: simple refusal, without explosion.
+- On waking (morning, "Leave Bed", damage, disconnection), it rolls itself up: no block left on the ground. An unrolled bag without a sleeper (after a crash) disappears.
+- Nobody else can lie down in a player's sleeping bag.
+- A public and stable API for LyphBackpack (unroll and sleep with this sleeping bag, colour, rolling up), usable without a runtime dependency.
+- Placeholder visuals; the design will come later (Lyphmeno and his partner).
 
-## 2026-12-09 — Le sommeil passe par le code vanilla du lit
-Depuis 26.x, le jeu a une classe `AbstractBedBlock` et `ServerPlayer#startSleepInBed(AbstractBedBlock, BlockState, BedRule, BlockPos)` reçoit la règle de lit en paramètre (vérifié dans les patchs NeoForge 26.3.x et les mixins de Fabric API 26.3). Le bloc déroulé hérite d'`AbstractBedBlock`, et on appelle `startSleepInBed` avec une `BedRule` dérivée de celle de la dimension : « peut dormir » repris tel quel, « peut définir le point » forcé à non, « explose » forcé à non.
-Pourquoi : toutes les règles du lit (heure, orage, monstres, plafond, pourcentage, phantoms, statistiques, progrès) restent exactement celles du jeu, sur les deux loaders, **sans mixin ni événement de loader**, et suivent les versions futures. Les événements des loaders (`EntitySleepEvents` de Fabric, `CanPlayerSleepEvent` de NeoForge) restent appliqués comme pour un lit, donc les autres mods qui modifient le sommeil fonctionnent aussi avec le sac de couchage.
-Écarté : réécrire les vérifications du lit (divergence à chaque version) ; dormir sans bloc (le jeu vérifie à chaque tick qu'un lit existe à la position de sommeil) ; interdire le point de réapparition par les événements des loaders (deux implémentations au lieu d'une règle).
+## 2026-12-09 — Sleeping goes through the vanilla bed code
+Since 26.x, the game has an `AbstractBedBlock` class and `ServerPlayer#startSleepInBed(AbstractBedBlock, BlockState, BedRule, BlockPos)` receives the bed rule as a parameter (checked in the NeoForge 26.3.x patches and Fabric API 26.3's mixins). The unrolled block extends `AbstractBedBlock`, and we call `startSleepInBed` with a `BedRule` derived from the dimension's: "can sleep" taken as is, "can set spawn" forced to no, "explodes" forced to no.
+Why: every bed rule (time, storm, monsters, ceiling, percentage, phantoms, statistics, advancements) stays exactly the game's, on both loaders, **without a mixin or a loader event**, and follows future versions. The loaders' events (Fabric's `EntitySleepEvents`, NeoForge's `CanPlayerSleepEvent`) still apply as for a bed, so other mods that change sleeping work with the sleeping bag too.
+Rejected: rewriting the bed checks (divergence at every version); sleeping without a block (the game checks every tick that a bed exists at the sleeping position); forbidding the respawn point through the loaders' events (two implementations instead of one rule).
 
-## 2026-12-09 — L'objet ne quitte jamais l'inventaire
-Le bloc déroulé est temporaire et ne contient pas l'objet : il ne garde que la couleur (état du bloc) et l'UUID du propriétaire. L'objet reste dans la main, l'inventaire ou la case du sac à dos pendant le sommeil.
-Pourquoi : aucune duplication ni perte possible, quoi qu'il arrive au bloc (casse, explosion, crash) ; rien à « rendre » au réveil ; LyphBackpack n'a rien à gérer pour que le sac de couchage revienne sur le sac.
-Écarté : stocker l'objet dans le bloc et le rendre au réveil (cas de perte à la déconnexion, au crash, à la mort, inventaire plein).
+## 2026-12-09 — The item never leaves the inventory
+The unrolled block is temporary and doesn't hold the item: it only keeps the colour (block state) and the owner's UUID. The item stays in the hand, the inventory or the backpack slot during sleep.
+Why: no duplication or loss possible, whatever happens to the block (breaking, explosion, crash); nothing to "give back" on waking; LyphBackpack has nothing to handle for the sleeping bag to come back onto the backpack.
+Rejected: storing the item in the block and giving it back on waking (loss cases on disconnection, crash, death, full inventory).
 
-## 2026-12-09 — Réponses de Lyphmeno aux questions de la spécification
-- **Utilisation seul** : déroulé depuis la main (clic droit sur le sol) ; l'objet ne quitte jamais l'inventaire (entrée précédente). Écarté : le poser comme un lit permanent.
-- **Recette** : 3 laines de la même couleur en ligne. Teinture comme les lits.
-- **Casse** : le sac déroulé est incassable par les autres joueurs (sauf en créatif) ; explosions et pistons le détruisent toujours, ce qui réveille le dormeur sans rien faire tomber.
+## 2026-12-09 — Lyphmeno's answers to the specification's questions
+- **Use alone**: unrolled from the hand (right-click on the ground); the item never leaves the inventory (previous entry). Rejected: placing it like a permanent bed.
+- **Recipe**: 3 wool of the same colour in a row. Dyeing like beds.
+- **Breaking**: the unrolled bag is unbreakable by other players (except in creative); explosions and pistons always destroy it, which wakes the sleeper without dropping anything.
 
-## 2026-12-09 — La règle du lit de paille de 26.3
-Minecraft 26.3 ajoute un lit de paille, qui a sa propre règle d'environnement par dimension, `minecraft:gameplay/straw_bed_rule` : dans l'Overworld, sommeil quand il fait sombre, **point de réapparition jamais**, détruit quand on le quitte ; dans le Nether et l'End, pas de sommeil, sans explosion (vérifié dans les données 26.3, dépôt misode/mcmeta). C'est exactement le sac de couchage : `SleepingBagBlock` déclare cette règle (`getBedEnvironmentAttribute`) au lieu de construire la sienne.
-Pourquoi : aucune règle à maintenir, aucun événement de loader, et un modpack qui règle le lit de paille règle le sac de couchage du même coup. Le réenroulement passe par `destroyOnLeave` du jeu ; l'entité de bloc le rattrape si une règle d'un modpack ne détruit pas au départ.
-Écarté : créer notre propre attribut d'environnement (il faudrait des valeurs pour chaque dimension, y compris celles des autres mods).
+## 2026-12-09 — 26.3's straw bed rule
+Minecraft 26.3 adds a straw bed, which has its own environment rule per dimension, `minecraft:gameplay/straw_bed_rule`: in the Overworld, sleeping when it is dark, **respawn point never**, destroyed when left; in the Nether and the End, no sleeping, without explosion (checked in the 26.3 data, misode/mcmeta repository). That is exactly the sleeping bag: `SleepingBagBlock` declares this rule (`getBedEnvironmentAttribute`) instead of building its own.
+Why: no rule to maintain, no loader event, and a modpack that tunes the straw bed tunes the sleeping bag at the same time. Rolling up goes through the game's `destroyOnLeave`; the block entity catches it if a modpack's rule doesn't destroy on leaving.
+Rejected: creating our own environment attribute (it would need values for every dimension, other mods' included).
 
-## 2026-12-09 — Démarrage d'un serveur dans la CI
-La CI démarre un serveur dédié sur chaque loader (`.github/smoke-server.sh`) et échoue si le serveur n'atteint pas « Done » ou si son journal signale une erreur qui nous concerne. Pourquoi : la compilation ne voit pas les erreurs d'enregistrement, d'états de blocs, ni de recettes et tags JSON ; une session cloud ne peut pas lancer le jeu. Proposé au template du handbook.
+## 2026-12-09 — Starting a server in CI
+CI starts a dedicated server on each loader (`.github/smoke-server.sh`) and fails if the server doesn't reach "Done" or if its log reports an error concerning us. Why: compilation doesn't see registration errors, block state errors, or JSON recipe and tag errors; a cloud session cannot launch the game. Proposed to the handbook's template.
 
-## 2026-12-09 — Forme de l'API publique (version 1)
-Une seule classe de méthodes statiques, `SleepingBags`, et une énumération `SleepResult` (API.md). Le refus est déjà expliqué au joueur par `trySleep` : l'appelant n'a pas de message à gérer, d'où une énumération plutôt qu'un objet riche. `MOD_ID` et `API_VERSION` sont des constantes pour que l'appelant puisse vérifier la présence et la version. Le build produit un jar `api` (classes et sources du package `api` seulement) contre lequel un autre mod compile en `compileOnly`.
-Écarté : une interface obtenue par un registre de services (plus lourd, sans gain tant qu'il n'y a qu'une implémentation) ; un `SleepResult` avec le message (l'appelant n'en a pas besoin).
+## 2026-12-09 — Shape of the public API (version 1)
+A single class of static methods, `SleepingBags`, and an enum `SleepResult` (API.md). The refusal is already explained to the player by `trySleep`: the caller has no message to handle, hence an enum rather than a rich object. `MOD_ID` and `API_VERSION` are constants so the caller can check presence and version. The build produces an `api` jar (classes and sources of the `api` package only) that another mod compiles against as `compileOnly`.
+Rejected: an interface obtained through a service registry (heavier, no gain while there is a single implementation); a `SleepResult` carrying the message (the caller doesn't need it).
 
-## Ouvert
-- Comment le jar `api` arrive dans LyphBackpack (à décider à son étape 5) : copie dans `libs/`, version GitHub, ou Maven de Modrinth une fois publié.
-- Licence du mod (provisoirement « All Rights Reserved », comme LyphBackpack).
+## 2026-12-11 — Distribution of the API jar
+Settled by the handbook (ENGINEERING.md, 2026-12-10): through the public Lyph Maven repository (`Lyphmods/maven`), published from CI, like LyphCore. Rejected: copying into `libs/`, a GitHub release, Modrinth's Maven.
+
+## Open
+- The mod's licence (provisionally "All Rights Reserved", like LyphBackpack).

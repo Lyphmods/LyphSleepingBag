@@ -1,31 +1,31 @@
-# Compatibilité avec les autres mods
+# Compatibility with other mods
 
-Règles : Lyphmods/handbook, ENGINEERING.md (API du loader avant les mixins, jamais `@Overwrite`, MixinExtras plutôt que `@Redirect`, `compat/` isolé, dépendances de compilation seulement).
+Rules: Lyphmods/handbook, ENGINEERING.md (loader API before mixins, never `@Overwrite`, MixinExtras rather than `@Redirect`, isolated `compat/`, compile-only dependencies).
 
-## Nos mixins
-| Mixin | Loader | Cible | Type | Pourquoi aucune API ne convient | Risque de conflit |
+## Our mixins
+| Mixin | Loader | Target | Type | Why no API fits | Conflict risk |
 |---|---|---|---|---|---|
 
-_(Aucun, et aucun prévu : le sommeil passe par `AbstractBedBlock` et `startSleepInBed`, DECISIONS.md.)_
+_(None, and none planned: sleeping goes through `AbstractBedBlock` and `startSleepInBed`, DECISIONS.md.)_
 
-## Mods Lyph
-| Mod | Relation | Ce qui est utilisé |
+## Lyph mods
+| Mod | Relation | What is used |
 |---|---|---|
-| LyphBackpack | Utilise LyphSleepingBag (dépendance optionnelle de son côté) | Le package `api` seulement (SPEC.md §11) |
+| LyphBackpack | Uses LyphSleepingBag (optional dependency on its side) | The `api` package only (SPEC.md §11) |
 
-## Mods qui touchent au sommeil
-Le sac de couchage passe par le chemin vanilla du lit, donc ces mods devraient s'appliquer à lui comme à un lit. À vérifier en jeu quand ils existent en 26.3.
+## Mods touching sleep
+The sleeping bag goes through the vanilla bed path, so these mods should apply to it as to a bed. To check in game when they exist for 26.3.
 
-| Mod | Version testée | État | Notes |
+| Mod | Tested version | State | Notes |
 |---|---|---|---|
-| Mods de pourcentage ou d'accélération de la nuit | | Non testé | Comptage des dormeurs |
-| Comforts (sacs de couchage et hamacs) | | Non testé | Même idée : pas de conflit d'identifiants attendu, vérifier qu'aucun de ses mixins ne casse le nôtre |
+| Night percentage or night speed-up mods | | Not tested | Sleeper count |
+| Comforts (sleeping bags and hammocks) | | Not tested | Same idea: no id conflict expected, check that none of its mixins breaks ours |
 
-## Mods cibles
-| Mod | Version testée | État | Notes |
+## Target mods
+| Mod | Tested version | State | Notes |
 |---|---|---|---|
-| Sodium | | Non testé | Rendu du bloc déroulé |
-| Iris + Bliss | | Non testé | Rendu du bloc déroulé |
-| ImmediatelyFast | | Non testé | |
-| Entity Culling | | Non testé | |
-| Lithium | | Non testé | |
+| Sodium | | Not tested | Rendering of the unrolled block |
+| Iris + Bliss | | Not tested | Rendering of the unrolled block |
+| ImmediatelyFast | | Not tested | |
+| Entity Culling | | Not tested | |
+| Lithium | | Not tested | |
